@@ -14,6 +14,7 @@ dump_codebase.py
 test_backup.json
 standardbild_staff.png
 Review_WP_Reviewteam.*
+dev_docs/
 
 # Local environment
 .DS_Store
