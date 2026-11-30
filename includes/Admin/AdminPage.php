@@ -19,7 +19,14 @@ class AdminPage {
         $icon_data = 'data:image/svg+xml;base64,' . base64_encode(TeamRepository::getSvgIcon());
         $cap       = Plugin::capability();
         add_menu_page('Fabriel Team Manager', 'Fabriel Software', $cap, 'fs-tm-manager', array(__CLASS__, 'renderHubPage'), $icon_data, 30);
-        add_submenu_page('fs-tm-manager', 'Fabriel Software &bull; Teams &amp; Widgets', '⚽ Teams &amp; Widgets', $cap, 'fs-tm-manager', array(__CLASS__, 'renderHubPage'));
+        add_submenu_page(
+            'fs-tm-manager',
+            'Fabriel Software &bull; ' . __('Teams & Widgets', 'fabriel-team-manager'),
+            '⚽ ' . __('Teams & Widgets', 'fabriel-team-manager'),
+            $cap,
+            'fs-tm-manager',
+            array(__CLASS__, 'renderHubPage')
+        );
         do_action('fs_tm_admin_menu', $cap);
 
         // Zuletzt, damit die Einstellungen unter den Seiten der Add-ons stehen.
@@ -105,7 +112,7 @@ class AdminPage {
         if (isset($_POST['fs_tm_add_team_submit']) && check_admin_referer('fs_tm_add_team_action', 'fs_tm_add_team_nonce')) {
             $name     = isset($_POST['new_team_name']) ? sanitize_text_field(wp_unslash($_POST['new_team_name'])) : '';
             $raw_slug = isset($_POST['new_team_slug']) ? sanitize_title(wp_unslash($_POST['new_team_slug'])) : '';
-            $slug     = !empty($raw_slug) ? $raw_slug : sanitize_title($name);
+            $slug     = sanitize_key(!empty($raw_slug) ? $raw_slug : sanitize_title($name));
             $page_id  = isset($_POST['new_team_page']) ? intval(wp_unslash($_POST['new_team_page'])) : 0;
 
             if (!empty($slug) && !empty($name)) {
@@ -124,7 +131,13 @@ class AdminPage {
                 );
                 TeamRepository::saveTeam($slug, array('name' => $name, 'page_id' => $page_id, 'periods' => array($default_period)));
                 TeamRepository::clearPagesCache();
-                Notices::redirect('fs-tm-manager', array('opened' => $slug, 'created' => 1));
+                $redirect_args = array('opened' => $slug, 'created' => 1);
+                $conflicts     = TeamRepository::findTeamsByPageId($page_id, $slug);
+                if (!empty($conflicts)) {
+                    set_transient('fs_tm_dup_page_warning_' . get_current_user_id(), array_values($conflicts), 60);
+                    $redirect_args['duplicate_page'] = 1;
+                }
+                Notices::redirect('fs-tm-manager', $redirect_args);
             } else {
                 Notices::redirect('fs-tm-manager', array('error' => 'empty_name'));
             }
@@ -157,12 +170,22 @@ class AdminPage {
                 // Add-ons speichern hier ihre eigenen Felder aus demselben Formular.
                 do_action('fs_tm_team_form_saved', $slug, $raw_data);
 
-                Notices::redirect('fs-tm-manager', array('opened' => $slug, 'saved' => 1));
+                $redirect_args = array('opened' => $slug, 'saved' => 1);
+                $conflicts     = TeamRepository::findTeamsByPageId(intval($clean_entry['page_id'] ?? 0), $slug);
+                if (!empty($conflicts)) {
+                    set_transient('fs_tm_dup_page_warning_' . get_current_user_id(), array_values($conflicts), 60);
+                    $redirect_args['duplicate_page'] = 1;
+                }
+                Notices::redirect('fs-tm-manager', $redirect_args);
             }
         }
     }
 
     public static function renderHubPage() {
+        if (!Plugin::currentUserCan()) {
+            wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
+        }
+
         $teams       = TeamRepository::getSavedTeams();
         $pages_data  = TeamRepository::getPagesTree();
         $today       = current_time('Y-m-d');
@@ -221,6 +244,7 @@ echo wp_kses(
 );
 ?>
                                 </select>
+                                <p class="fs-tm-field-warning" data-fs-tm-page-warning hidden></p>
                             </div>
                             <div class="fs-tm-btn-wrap">
                                 <input type="submit" name="fs_tm_add_team_submit" class="button fs-tm-btn-primary" value="+ <?php esc_attr_e('Mannschaft anlegen', 'fabriel-team-manager'); ?>">
@@ -250,7 +274,7 @@ echo wp_kses(
                         $delete_url   = wp_nonce_url(admin_url('admin.php?page=fs-tm-manager&delete_team=' . urlencode($slug)), 'fs_tm_delete_team_' . $slug);
                         $is_team_open = ($opened_slug === $slug);
                     ?>
-                        <div class="fs-tm-team-card fs-tm-collapsible-box <?php echo $is_team_open ? 'is-expanded' : 'is-collapsed'; ?>" data-slug="<?php echo esc_attr($slug); ?>">
+                        <div class="fs-tm-team-card fs-tm-collapsible-box <?php echo $is_team_open ? 'is-expanded' : 'is-collapsed'; ?>" data-slug="<?php echo esc_attr($slug); ?>" data-page-id="<?php echo esc_attr(intval($team['page_id'] ?? 0)); ?>">
                             <div class="fs-tm-team-header" title="<?php esc_attr_e('Klicken zum Öffnen/Schließen', 'fabriel-team-manager'); ?>">
                                 <div class="fs-tm-team-header-left">
                                     <span class="dashicons dashicons-menu fs-tm-drag-handle" title="<?php esc_attr_e('Ziehen zum Sortieren', 'fabriel-team-manager'); ?>"></span>
@@ -400,6 +424,17 @@ echo wp_kses(
 );
 ?>
                             </select>
+                            <?php
+                            $page_conflicts = TeamRepository::findTeamsByPageId(intval($team['page_id'] ?? 0), $slug);
+                            $page_warn_text = !empty($page_conflicts)
+                                ? sprintf(
+                                    /* translators: %s: comma-separated list of team names */
+                                    __('Hinweis: Diese Seite ist bereits folgender Mannschaft zugeordnet: %s. Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft.', 'fabriel-team-manager'),
+                                    implode(', ', $page_conflicts)
+                                )
+                                : '';
+                            ?>
+                            <p class="fs-tm-field-warning" data-fs-tm-page-warning<?php echo empty($page_conflicts) ? ' hidden' : ''; ?>><?php echo esc_html($page_warn_text); ?></p>
                         </div>
                     </div>
                 </div>
@@ -429,11 +464,12 @@ echo wp_kses(
                             </div>
                         <?php else: ?>
                             <?php foreach ($periods as $p_idx => $p): 
-                                $p_from = $p['valid_from'] ?? '';
-                                $p_to   = $p['valid_to'] ?? '';
-                                $is_act = TeamRepository::isPeriodActive($p, $today);
-                                $is_past = (!empty($p_to) && $p_to < $today && !$is_act);
-                                $is_future = (!empty($p_from) && $p_from > $today && !$is_act);
+                                $p_from    = $p['valid_from'] ?? '';
+                                $p_to      = $p['valid_to'] ?? '';
+                                $p_status  = TeamRepository::periodStatus($p, $today);
+                                $is_act    = ($p_status === 'active');
+                                $is_past   = ($p_status === 'past');
+                                $is_future = ($p_status === 'future');
                                 $p_matches = $p['id_matches'] ?? '';
                                 $p_table   = $p['id_table'] ?? '';
                                 $p_is_club = !empty($p['is_club_matches']);
@@ -460,8 +496,10 @@ echo wp_kses(
                                             <?php elseif ($is_future): ?>
                                                 <span class="fs-tm-future-badge">🔵 <?php esc_html_e('Zukünftig', 'fabriel-team-manager'); ?></span>
                                             <?php endif; ?>
+                                        </div>
+                                        <div class="fs-tm-period-card-badges">
                                             <button type="button" class="button-link-delete fs-tm-delete-period" title="<?php esc_attr_e('Zeitraum löschen', 'fabriel-team-manager'); ?>">
-                                                <span class="dashicons dashicons-trash"></span>
+                                                <span class="dashicons dashicons-trash"></span> <?php esc_html_e('Löschen', 'fabriel-team-manager'); ?>
                                             </button>
                                         </div>
                                     </div>
@@ -505,9 +543,9 @@ echo wp_kses(
                                                     <span class="fs-tm-help-tip" data-tip="<?php esc_attr_e('UUID aus dem Einbettungscode von fussball.de (data-type „team-matches“).', 'fabriel-team-manager'); ?>">?</span>
                                                 </label>
                                                 <div class="fs-tm-uuid-input-wrap">
-                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_matches]" value="<?php echo esc_attr($p_matches); ?>" class="fs-tm-input code-font <?php echo $matches_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="z. B. 01234567-89ab-cdef-0123-456789abcdef">
-                                                    <button type="button" class="button fs-tm-btn-test-uuid" data-target="matches" title="<?php esc_attr_e('Widget live testen / Vorschau', 'fabriel-team-manager'); ?>">
-                                                        <span class="dashicons dashicons-visibility"></span>
+                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_matches]" value="<?php echo esc_attr($p_matches); ?>" class="fs-tm-input code-font <?php echo $matches_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="<?php esc_attr_e('z. B. 01234567-89ab-cdef-0123-456789abcdef', 'fabriel-team-manager'); ?>">
+                                                    <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="matches" title="<?php esc_attr_e('Widget live testen / Vorschau', 'fabriel-team-manager'); ?>">
+                                                        <span class="dashicons dashicons-visibility"></span> <span><?php esc_html_e('Testen', 'fabriel-team-manager'); ?></span>
                                                     </button>
                                                 </div>
                                             </div>
@@ -519,9 +557,9 @@ echo wp_kses(
                                                     <span class="fs-tm-help-tip" data-tip="<?php esc_attr_e('UUID aus dem Einbettungscode von fussball.de (data-type „table“).', 'fabriel-team-manager'); ?>">?</span>
                                                 </label>
                                                 <div class="fs-tm-uuid-input-wrap">
-                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_table]" value="<?php echo esc_attr($p_table); ?>" class="fs-tm-input code-font <?php echo $table_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="z. B. 01234567-89ab-cdef-0123-456789abcdef">
-                                                    <button type="button" class="button fs-tm-btn-test-uuid" data-target="table" title="<?php esc_attr_e('Widget live testen / Vorschau', 'fabriel-team-manager'); ?>">
-                                                        <span class="dashicons dashicons-visibility"></span>
+                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_table]" value="<?php echo esc_attr($p_table); ?>" class="fs-tm-input code-font <?php echo $table_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="<?php esc_attr_e('z. B. 01234567-89ab-cdef-0123-456789abcdef', 'fabriel-team-manager'); ?>">
+                                                    <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="table" title="<?php esc_attr_e('Widget live testen / Vorschau', 'fabriel-team-manager'); ?>">
+                                                        <span class="dashicons dashicons-visibility"></span> <span><?php esc_html_e('Testen', 'fabriel-team-manager'); ?></span>
                                                     </button>
                                                 </div>
                                             </div>

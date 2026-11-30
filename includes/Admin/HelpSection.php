@@ -176,6 +176,13 @@ class HelpSection {
                         'frontend' => __('Hinweisfeld mit Schaltfläche anstelle des Widgets.', 'fabriel-team-manager'),
                     ),
                     array(
+                        'label'    => __('Hinweis „Eingebunden durch Fabriel Software Team-Manager“ anzeigen', 'fabriel-team-manager'),
+                        'input'    => __('Optionales Häkchen (Opt-in). Standardmäßig ausgeschaltet.', 'fabriel-team-manager'),
+                        'effect'   => __('Blendet unterhalb jeder Karte einen dezenten Hinweis mit Link auf fabrielsoftware.de ein.', 'fabriel-team-manager'),
+                        'relation' => __('Das Plugin funktioniert ohne diesen Hinweis vollständig. Bei aktiver Zwei-Klick-Lösung erscheint der Link zum Widerruf der Widget-Einwilligung unabhängig davon immer unter Karten mit externem Inhalt.', 'fabriel-team-manager'),
+                        'frontend' => __('Dezent gesetzter Textlink am unteren Kartenrand.', 'fabriel-team-manager'),
+                    ),
+                    array(
                         'label'    => __('Anbindung an ein Consent-Management (z. B. Complianz)', 'fabriel-team-manager'),
                         'input'    => __('Keine Einstellung, sondern eine Zeile Code in der functions.php des Child-Themes oder in einem kleinen Mu-Plugin.', 'fabriel-team-manager'),
                         'effect'   => __('Der Filter „fs_tm_load_remote_widgets“ wird vor jeder Widget-Ausgabe geprüft. Gibt er false zurück, entsteht weder ein Widget-Container noch die Zwei-Klick-Box, und das Skript des Anbieters wird nicht eingebunden – es geht keine Anfrage an fussball.de.', 'fabriel-team-manager'),
@@ -212,6 +219,14 @@ class HelpSection {
                         'relation' => __('Bei „Immer aktuell“ wählt die Website den Zeitraum anhand des heutigen Datums – der Block braucht beim Saisonwechsel nicht angefasst zu werden. Wird ein fester Zeitraum gewählt, entfällt diese Automatik für diesen Block dauerhaft.', 'fabriel-team-manager'),
                         'editor'   => __('Auswahlliste mit Bezeichnung und Datumsspanne.', 'fabriel-team-manager'),
                         'frontend' => __('Bestimmt lediglich die Vorauswahl. Besucher können über das Auswahlfeld auf der Karte jederzeit einen anderen Zeitraum ansehen.', 'fabriel-team-manager'),
+                    ),
+                    array(
+                        'label'    => __('Mannschaftsnamen übernehmen', 'fabriel-team-manager'),
+                        'input'    => __('Schalter im Block „Spielplan & Tabelle“ (Standard: aktiviert).', 'fabriel-team-manager'),
+                        'effect'   => __('Steuert, ob der Mannschaftsname und das Symbol im Kartenkopf ausgegeben werden.', 'fabriel-team-manager'),
+                        'relation' => __('Sinnvoll zu deaktivieren, wenn der Seiten- oder Abschnittstitel darüber bereits den Mannschaftsnamen nennt.', 'fabriel-team-manager'),
+                        'editor'   => __('Blendet Titel und Symbol in der Vorschau ein oder aus.', 'fabriel-team-manager'),
+                        'frontend' => __('Zeigt oder verbirgt den Namen in der Kartenkopfzeile.', 'fabriel-team-manager'),
                     ),
                     array(
                         'label'    => __('Farbschema', 'fabriel-team-manager'),

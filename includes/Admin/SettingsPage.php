@@ -126,7 +126,7 @@ class SettingsPage {
                 </div>
             </div>
             <!-- Import Card -->
-            <div class="fs-tm-backup-card fs-tm-backup-card fs-tm-backup-card--three-row">
+            <div class="fs-tm-backup-card fs-tm-backup-card--three-row">
                 <div class="fs-tm-backup-card-row fs-tm-backup-card-row--title">
                     <h3>📥 <?php esc_html_e('Teams wiederherstellen', 'fabriel-team-manager'); ?></h3>
                 </div>

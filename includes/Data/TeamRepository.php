@@ -21,6 +21,7 @@ class TeamRepository {
         add_action('save_post_page', array(__CLASS__, 'clearPagesCache'));
         add_action('deleted_post', array(__CLASS__, 'clearPagesCache'));
         add_action('trash_post', array(__CLASS__, 'clearPagesCache'));
+        add_action('untrash_post', array(__CLASS__, 'clearPagesCache'));
         add_action('save_post_' . self::POST_TYPE, array(__CLASS__, 'flushCache'));
     }
 
@@ -214,6 +215,27 @@ class TeamRepository {
         return $team ? (int) $team['post_id'] : 0;
     }
 
+    /**
+     * Findet alle Mannschaften, denen dieselbe WordPress-Seite zugeordnet ist.
+     *
+     * @param int    $page_id      Post-ID der Seite.
+     * @param string $exclude_slug Optionales Kürzel der aktuell bearbeiteten Mannschaft.
+     * @return array<string,string> Zuordnung Slug => Mannschaftsname.
+     */
+    public static function findTeamsByPageId($page_id, $exclude_slug = '') {
+        $page_id = intval($page_id);
+        if ($page_id <= 0) return array();
+
+        $matches = array();
+        foreach (self::getSavedTeams() as $t_slug => $t_data) {
+            if ($exclude_slug !== '' && $t_slug === $exclude_slug) continue;
+            if (intval($t_data['page_id'] ?? 0) === $page_id) {
+                $matches[$t_slug] = $t_data['name'];
+            }
+        }
+        return $matches;
+    }
+
     private static function nextMenuOrder() {
         $max = 0;
         foreach (self::getSavedTeams() as $team) {
@@ -387,13 +409,19 @@ class TeamRepository {
                 $p_table   = !empty($p['id_table']) ? trim(sanitize_text_field($p['id_table'])) : '';
                 $p_club    = !empty($p['is_club_matches']) ? 1 : 0;
 
+                $team_prefix = $name !== '' ? $name . ': ' : '';
+
                 if (!empty($p_matches) && !self::isValidUuid($p_matches)) {
                     /* translators: 1: period label, 2: entered value */
-                    $errors[] = sprintf(__('Ungültige Spielplan-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_matches);
+                    $errors[] = $team_prefix . sprintf(__('Ungültige Spielplan-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_matches);
                 }
                 if (!empty($p_table) && !self::isValidUuid($p_table)) {
                     /* translators: 1: period label, 2: entered value */
-                    $errors[] = sprintf(__('Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_table);
+                    $errors[] = $team_prefix . sprintf(__('Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_table);
+                }
+                if ($p_from !== '' && $p_to !== '' && $p_to < $p_from) {
+                    /* translators: 1: period label, 2: end date, 3: start date */
+                    $errors[] = $team_prefix . sprintf(__('Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s).', 'fabriel-team-manager'), $p_label, $p_to, $p_from);
                 }
 
                 if (!empty($p_from) || !empty($p_matches) || !empty($p_table)) {
@@ -421,6 +449,7 @@ class TeamRepository {
         if (count($periods) <= 1) return;
         $sorted = $periods;
         usort($sorted, function($a, $b) { return strcmp($a['valid_from'], $b['valid_from']); });
+        $team_prefix = trim((string) $team_name) !== '' ? trim((string) $team_name) . ': ' : '';
 
         for ($i = 0; $i < count($sorted) - 1; $i++) {
             $curr = $sorted[$i];
@@ -428,10 +457,10 @@ class TeamRepository {
 
             if (empty($curr['valid_to'])) {
                 /* translators: 1: earlier period label, 2: following period label */
-                $errors[] = sprintf(__('Zeitraum „%1$s“ benötigt ein Enddatum, da danach „%2$s“ folgt.', 'fabriel-team-manager'), $curr['label'], $next['label']);
+                $errors[] = $team_prefix . sprintf(__('Zeitraum „%1$s“ benötigt ein Enddatum, da danach „%2$s“ folgt.', 'fabriel-team-manager'), $curr['label'], $next['label']);
             } elseif ($curr['valid_to'] >= $next['valid_from']) {
                 /* translators: 1: earlier period label, 2: its end date, 3: following period label, 4: its start date */
-                $errors[] = sprintf(__('Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s).', 'fabriel-team-manager'), $curr['label'], $curr['valid_to'], $next['label'], $next['valid_from']);
+                $errors[] = $team_prefix . sprintf(__('Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s).', 'fabriel-team-manager'), $curr['label'], $curr['valid_to'], $next['label'], $next['valid_from']);
             }
         }
     }
@@ -454,6 +483,22 @@ class TeamRepository {
         $match_from = empty($from) || ($target_date >= $from);
         $match_to   = empty($to) || ($target_date <= $to);
         return ($match_from && $match_to);
+    }
+
+    /**
+     * Liefert den Status eines Zeitraums bezogen auf einen Stichtag.
+     *
+     * @return string 'active'|'past'|'future'|'unknown'
+     */
+    public static function periodStatus($period, $target_date = null) {
+        if ($target_date === null) $target_date = current_time('Y-m-d');
+        if (self::isPeriodActive($period, $target_date)) return 'active';
+
+        $from = !empty($period['valid_from']) ? trim($period['valid_from']) : '';
+        $to   = !empty($period['valid_to']) ? trim($period['valid_to']) : '';
+        if ($to !== '' && $to < $target_date) return 'past';
+        if ($from !== '' && $from > $target_date) return 'future';
+        return 'unknown';
     }
 
     public static function getMergedPeriodsForView($team, $view = 'matches') {

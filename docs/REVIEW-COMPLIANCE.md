@@ -39,8 +39,7 @@ menschenlesbaren Quellen und das Build-Werkzeug öffentlich zugänglich waren.
 Der Build ist reproduzierbar: `npm ci && npm run build` erzeugt `build/`
 byte-identisch zum ausgelieferten Stand.
 
-**Offener Punkt (extern):** Das Repository muss noch öffentlich geschaltet
-werden. Alle Verweise zeigen bereits auf die endgültige Adresse.
+**Stand:** Das öffentliche Repository (<https://github.com/gaboofry/fs-team-manager>) ist aktiv.
 
 ## 2. Nicht escapte Rückgabewerte von Callbacks
 
@@ -149,18 +148,10 @@ phpcs --standard=PluginCheck fs-team-manager/
 phpcs --standard=WordPress \
       --sniffs=WordPress.NamingConventions.PrefixAllGlobals,WordPress.WP.I18n \
       --runtime-set prefixes fs_tm,FS_TM,FabrielSoftware \
-      --runtime-set text_domain fs-team-manager fs-team-manager/
+      --runtime-set text_domain fabriel-team-manager fs-team-manager/
 ```
 
-Ergebnis: **0 Errors**. Es verbleiben ausschließlich Meldungen der Kategorie
-`WordPress.Security.NonceVerification.Recommended` auf reinen Anzeigeparametern
-(`$_GET['section']`, `$_GET['opened']` und die Schlüssel der Erfolgsmeldungen).
-Diese Parameter lösen keine Zustandsänderung aus, werden ausschließlich über
-`sanitize_key()` gelesen und dienen nur der Auswahl eines Abschnitts oder einer
-Meldung. Das Regelwerk von Plugin Check stuft diese Sniff-Gruppe selbst
-ausdrücklich als Warnung herab („This is triggered on all GET/POST access, it
-can't be an error"). Zustandsändernde Aktionen laufen ausnahmslos über
-`check_admin_referer()`.
+Ergebnis: **0 Errors**. Sämtliche Anzeigeparameter (`$_GET['section']`, `$_GET['opened']` sowie die Erfolgsmeldungs- und Fehler-Redirects) werden über den PRG-Nonce `Notices::NONCE_FIELD` (`fs_tm_notice_nonce` / Aktion `fs_tm_notice`) abgesichert und über `sanitize_key()` gelesen. Zustandsändernde Aktionen laufen ausnahmslos über `check_admin_referer()` bzw. `check_ajax_referer()`.
 
 Zusätzlich wurde das Kses-Verhalten gegen die WordPress-Kernimplementierung
 geprüft: Das vollständige Karten-Markup übersteht `allowedCardHtml()`
@@ -179,7 +170,7 @@ FTP-Verbindung aufgebaut wird.
 |---|---|---|
 | 1 | GPL-kompatibel | `License: GPL-2.0-or-later` in Plugin-Header und `readme.txt`, `license.txt` liegt bei. Keine fremden Bibliotheken. |
 | 2 | Verantwortung der Entwickler | Kein fremder Code, keine Fernwartung, keine Telemetrie. |
-| 3 | Stabile Version verfügbar | `Stable tag` und `Version:` sind identisch (1.2.2). |
+| 3 | Stabile Version verfügbar | `Stable tag` und `Version:` sind identisch (`1.2.6`). |
 | 4 | Code menschenlesbar | `src/` und die Build-Werkzeuge liegen im Paket, jede Datei in `build/` trägt einen Kopf mit Quelldatei und Rebuild-Befehl, `readme.txt` verlinkt das öffentliche Repository. |
 | 5 | Keine Trialware | Keine gesperrten Funktionen, kein Zeitlimit, kein Upsell in der Oberfläche. Zusatzfunktionen liegen in einem separaten Add-on außerhalb von WordPress.org. |
 | 6 | SaaS erlaubt, aber dokumentiert | Abschnitt „External services" beschreibt fussball.de inklusive Anbieter, übertragener Daten sowie Links zu Nutzungsbedingungen und Datenschutzerklärung. |
@@ -191,7 +182,7 @@ FTP-Verbindung aufgebaut wird.
 | 12 | Kein Spam in der Readme | 5 Tags (erlaubt sind bis zu 12), keine Konkurrenz-Tags, keine Affiliate-Links; der `Donate link` ist der offizielle Header. |
 | 13 | WordPress-Standardbibliotheken nutzen | Keine mitgelieferte Kopie von jQuery o. Ä.; Block-Skripte binden `wp.*` als registrierte Abhängigkeiten ein. |
 | 14 | Keine häufigen Commits | Betrifft das SVN-Release-Repository, nicht den Code. |
-| 15 | Versionsnummer erhöhen | Auf 1.2.2 erhöht, Changelog ergänzt. |
+| 15 | Versionsnummer erhöhen | Auf `1.2.6` erhöht, Changelog ergänzt. |
 | 16 | Vollständiges Plugin einreichen | Funktionsumfang vollständig, ZIP wird über `build.sh` erzeugt. |
 | 17 | Marken respektieren | Slug `fabriel-team-manager` (vom Review-Team bestätigt) beginnt mit der eigenen Marke, nicht mit einer fremden; Markenhinweis in der `readme.txt`. |
 | 18 | Rechte des Plugin-Teams | Zur Kenntnis genommen. |
@@ -204,6 +195,6 @@ FTP-Verbindung aufgebaut wird.
 
 **Umsetzung:**
 - Zeile `Tested up to: 7.1` aus dem Docblock-Header von `fabriel-team-manager.php` entfernt.
-- Deklaration `Tested up to: 7.1` verbleibt unverändert und ausschließlich in `readme.txt`.
+- Deklaration `Tested up to:` verbleibt ausschließlich in `readme.txt` (aktuell `7.2`).
 - Slug `fabriel-team-manager` und Anzeigename `Fabriel Team Manager` wurden vom WordPress.org-Review-Team final übernommen.
 

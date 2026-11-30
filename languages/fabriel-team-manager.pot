@@ -2,16 +2,16 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fabriel Team Manager 1.2.5\n"
+"Project-Id-Version: Fabriel Team Manager 1.2.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fabriel-team-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-02T17:56:27+00:00\n"
+"POT-Creation-Date: 2026-11-30T14:59:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: FabrielPOTGenerator 1.0\n"
 "X-Domain: fabriel-team-manager\n"
 
 #. Plugin Name of the plugin
@@ -39,302 +39,338 @@ msgstr ""
 msgid "https://fabrielsoftware.de/"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:28
-#: includes/Admin/AdminPage.php:29
+#: includes/Admin/AdminPage.php:24
+#: includes/Admin/AdminPage.php:25
+#: includes/Admin/Layout.php:26
+msgid "Teams & Widgets"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:35
+#: includes/Admin/AdminPage.php:36
 #: includes/Admin/Layout.php:27
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Einstellungen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:61
-#: includes/Admin/AdminPage.php:71
-#: includes/Admin/ExportImport.php:14
-#: includes/Admin/ExportImport.php:40
-#: includes/Admin/ExportImport.php:246
-#: includes/Admin/SettingsPage.php:35
+#: includes/Admin/AdminPage.php:68
+#: includes/Admin/AdminPage.php:78
+#: includes/Admin/AdminPage.php:186
+#: includes/Admin/ExportImport.php:15
+#: includes/Admin/ExportImport.php:18
+#: includes/Admin/ExportImport.php:44
+#: includes/Admin/ExportImport.php:47
+#: includes/Admin/ExportImport.php:241
+#: includes/Admin/ExportImport.php:244
+#: includes/Admin/SettingsPage.php:34
 msgid "Keine Berechtigung."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:76
+#: includes/Admin/AdminPage.php:83
 msgid "Mannschaft nicht gefunden."
 msgstr ""
 
 #. translators: 1: start year, 2: end year
-#: includes/Admin/AdminPage.php:119
-#: includes/Data/TeamRepository.php:102
+#: includes/Admin/AdminPage.php:125
+#: includes/Data/TeamRepository.php:103
 #, php-format
 msgid "Zeitraum %1$d/%2$d"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:184
-#: includes/Admin/AdminPage.php:373
-#: includes/Admin/AdminPage.php:411
-#: includes/Admin/AdminPage.php:452
-#: includes/Admin/HelpSection.php:282
+#: includes/Admin/AdminPage.php:206
+#: includes/Admin/AdminPage.php:396
+#: includes/Admin/AdminPage.php:445
+#: includes/Admin/AdminPage.php:487
+#: includes/Admin/HelpSection.php:305
 #: includes/Admin/Layout.php:107
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Klicken zum Auf-/Zuklappen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:187
+#: includes/Admin/AdminPage.php:209
 #: includes/Admin/HelpSection.php:19
 msgid "Neue Mannschaft anlegen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:189
-#: includes/Admin/HelpSection.php:287
+#: includes/Admin/AdminPage.php:211
+#: includes/Admin/HelpSection.php:310
 #: includes/Admin/Layout.php:104
 msgid "Klicken zum Öffnen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:197
+#: includes/Admin/AdminPage.php:219
 #: includes/Admin/HelpSection.php:23
 msgid "Mannschaftsname"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:198
+#: includes/Admin/AdminPage.php:220
 msgid "Vollständiger Name des Teams, z. B. 1. Mannschaft oder B-Jugend."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:200
+#: includes/Admin/AdminPage.php:222
 msgid "z. B. 1. Mannschaft"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:204
+#: includes/Admin/AdminPage.php:226
 #: includes/Admin/HelpSection.php:31
 msgid "Kürzel (Slug)"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:205
+#: includes/Admin/AdminPage.php:227
 msgid "Eindeutige technische Kennung (z. B. 1-mannschaft). Bleibt es leer, wird es automatisch erzeugt."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:207
+#: includes/Admin/AdminPage.php:229
 msgid "z. B. 1-mannschaft"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:211
+#: includes/Admin/AdminPage.php:233
 msgid "Zugeordnete Seite"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:212
-#: includes/Admin/AdminPage.php:391
+#: includes/Admin/AdminPage.php:234
+#: includes/Admin/AdminPage.php:414
 msgid "Auf dieser Unterseite erkennt der Gutenberg-Block das Team automatisch. Stellen Sie dazu im Block Backend „Automatisch (anhand Seite)“ ein."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:227
+#: includes/Admin/AdminPage.php:250
 msgid "Mannschaft anlegen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:238
+#: includes/Admin/AdminPage.php:261
 msgid "Mannschaften durchsuchen..."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:247
+#: includes/Admin/AdminPage.php:270
 msgid "Noch keine Mannschaften angelegt. Nutze das Formular oben, um das erste Team anzulegen!"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:255
+#: includes/Admin/AdminPage.php:278
 msgid "Klicken zum Öffnen/Schließen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:257
+#: includes/Admin/AdminPage.php:280
 msgid "Ziehen zum Sortieren"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:263
+#: includes/Admin/AdminPage.php:286
 msgid "Mannschaft löschen"
 msgstr ""
 
 #. translators: %s: team name
-#: includes/Admin/AdminPage.php:263
+#: includes/Admin/AdminPage.php:286
 #, php-format
 msgid "Mannschaft „%s\" wirklich löschen?"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:283
+#: includes/Admin/AdminPage.php:306
 msgid "Widget-Inspector"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:286
+#: includes/Admin/AdminPage.php:309
 msgid "Desktop (100%)"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:287
+#: includes/Admin/AdminPage.php:310
 msgid "Tablet (640px)"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:288
+#: includes/Admin/AdminPage.php:311
 msgid "Smartphone (360px)"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:290
+#: includes/Admin/AdminPage.php:313
 msgid "Schließen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:293
+#: includes/Admin/AdminPage.php:316
 msgid "Typ:"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:294
+#: includes/Admin/AdminPage.php:317
 msgid "UUID:"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:360
+#: includes/Admin/AdminPage.php:383
 msgid "Die letzte Speicherung wurde abgebrochen:"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:376
+#: includes/Admin/AdminPage.php:399
 #: includes/Admin/HelpSection.php:42
 msgid "Stammdaten & Zuordnung"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:383
+#: includes/Admin/AdminPage.php:406
 msgid "Mannschaftsname:"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:384
+#: includes/Admin/AdminPage.php:407
 msgid "Offizieller Name der Mannschaft auf der Vereinswebsite."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:390
+#: includes/Admin/AdminPage.php:413
 msgid "Zugeordnete WordPress-Seite:"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:415
+#. translators: %s: comma-separated list of team names
+#: includes/Admin/AdminPage.php:432
+#: build/admin.js:1
+#, php-format, js-format
+msgid "Hinweis: Diese Seite ist bereits folgender Mannschaft zugeordnet: %s. Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:449
 msgid "Spielpläne & Tabellen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:416
+#: includes/Admin/AdminPage.php:450
 msgid "Klicke auf einen Zeitraum-Balken, um Details auf- oder zuzuklappen. Vergangene Zeiträume sind standardmäßig eingeklappt."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:419
-#: includes/Admin/AdminPage.php:421
+#: includes/Admin/AdminPage.php:453
+#: includes/Admin/AdminPage.php:455
 msgid "Neuen Zeitraum hinzufügen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:429
+#: includes/Admin/AdminPage.php:463
 msgid "Noch kein Zeitraum hinterlegt. Klicke auf <strong>„+ Neuen Zeitraum hinzufügen“</strong>, um Spielplan- und Tabellen-IDs einzutragen."
 msgstr ""
 
 #. translators: %d: sequential number of the period
-#: includes/Admin/AdminPage.php:444
-#: includes/Data/TeamRepository.php:383
+#: includes/Admin/AdminPage.php:479
+#: includes/Data/TeamRepository.php:405
 #, php-format
 msgid "Zeitraum %d"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:458
+#: includes/Admin/AdminPage.php:493
 msgid "Aktiver Zeitraum"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:460
+#: includes/Admin/AdminPage.php:495
 msgid "Vergangen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:462
+#: includes/Admin/AdminPage.php:497
 msgid "Zukünftig"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:464
-#: build/admin.js:21
+#: includes/Admin/AdminPage.php:501
+#: build/admin.js:1
 msgid "Zeitraum löschen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:473
-#: build/admin.js:21
-msgid "Bezeichnung des Zeitraums:"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:474
-msgid "Wird im Frontend-Dropdown und im Header angezeigt (z. B. Saison 2026/2027 oder Hinrunde)."
-msgstr ""
-
-#: includes/Admin/AdminPage.php:476
-#: build/admin.js:21
-msgid "z. B. Saison 2026/2027 oder Hinrunde"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:482
-#: build/admin.js:21
-msgid "Gültig ab (Start):"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:483
-msgid "Datum, ab dem die Website automatisch auf diesen Zeitraum umschaltet."
-msgstr ""
-
-#: includes/Admin/AdminPage.php:492
-#: build/admin.js:21
-msgid "Gültig bis (optional):"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:493
-msgid "Enddatum. Muss nahtlos an den nächsten Zeitraum anschließen."
-msgstr ""
-
-#: includes/Admin/AdminPage.php:505
-#: build/admin.js:19
-msgid "Spielplan-ID des Vereins:"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:505
-#: build/admin.js:19
-#: build/admin.js:21
-msgid "Spielplan-ID der Mannschaft:"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:506
-msgid "UUID aus dem Einbettungscode von fussball.de (data-type „team-matches“)."
+#: includes/Admin/AdminPage.php:502
+#: build/admin.js:1
+msgid "Löschen"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:510
-#: includes/Admin/AdminPage.php:524
-#: build/admin.js:21
-msgid "Widget live testen / Vorschau"
+#: build/admin.js:1
+msgid "Bezeichnung des Zeitraums:"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:511
+msgid "Wird im Frontend-Dropdown und im Header angezeigt (z. B. Saison 2026/2027 oder Hinrunde)."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:513
+#: build/admin.js:1
+msgid "z. B. Saison 2026/2027 oder Hinrunde"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:519
-#: build/admin.js:21
-msgid "Tabellen-ID:"
+#: build/admin.js:1
+msgid "Gültig ab (Start):"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:520
+msgid "Datum, ab dem die Website automatisch auf diesen Zeitraum umschaltet."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:529
+#: build/admin.js:1
+msgid "Gültig bis (optional):"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:530
+msgid "Enddatum. Muss nahtlos an den nächsten Zeitraum anschließen."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:542
+#: build/admin.js:1
+msgid "Spielplan-ID des Vereins:"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:542
+#: build/admin.js:1
+msgid "Spielplan-ID der Mannschaft:"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:543
+#: build/admin.js:1
+msgid "UUID aus dem Einbettungscode von fussball.de (data-type „team-matches“)."
+msgstr ""
+
+#: includes/Admin/AdminPage.php:546
+#: includes/Admin/AdminPage.php:560
+#: build/admin.js:1
+msgid "z. B. 01234567-89ab-cdef-0123-456789abcdef"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:547
+#: includes/Admin/AdminPage.php:561
+#: build/admin.js:1
+msgid "Widget live testen / Vorschau"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:548
+#: includes/Admin/AdminPage.php:562
+#: build/admin.js:1
+msgid "Testen"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:556
+#: build/admin.js:1
+msgid "Tabellen-ID:"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:557
+#: build/admin.js:1
 msgid "UUID aus dem Einbettungscode von fussball.de (data-type „table“)."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:534
+#: includes/Admin/AdminPage.php:571
 #: includes/Admin/HelpSection.php:101
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Club-Matches"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:535
+#: includes/Admin/AdminPage.php:572
+#: build/admin.js:1
 msgid "Schaltet den Widget-Typ von „team-matches“ auf „club-matches“ um."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:550
+#: includes/Admin/AdminPage.php:587
 msgid "Änderungen speichern"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:551
+#: includes/Admin/AdminPage.php:588
 msgid "🔄 Änderungen verwerfen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:552
+#: includes/Admin/AdminPage.php:589
 msgid "✖ Zuklappen"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:559
+#: includes/Admin/AdminPage.php:596
 msgid "Keine automatische Zuordnung"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:561
+#: includes/Admin/AdminPage.php:598
 msgid "Seiten mit Team/Fussball Block"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:568
+#: includes/Admin/AdminPage.php:605
 msgid "Weitere Seiten"
 msgstr ""
 
@@ -412,8 +448,8 @@ msgid "Die Kartenüberschrift wird zum Link auf diese Seite."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:57
-#: build/admin.js:19
-#: build/blocks/fussball-widget/index.js:14
+#: build/admin.js:1
+#: build/blocks/fussball-widget/index.js:1
 msgid "Zeitraum"
 msgstr ""
 
@@ -680,8 +716,8 @@ msgid "Enthaltene IDs werden beim Import genauso geprüft wie bei der Eingabe vo
 msgstr ""
 
 #: includes/Admin/HelpSection.php:168
-#: includes/Admin/SettingsPage.php:69
-#: includes/Admin/SettingsPage.php:73
+#: includes/Admin/SettingsPage.php:72
+#: includes/Admin/SettingsPage.php:76
 msgid "Datenschutz & externe Inhalte"
 msgstr ""
 
@@ -690,7 +726,7 @@ msgid "Spielpläne und Tabellen werden von fussball.de geladen. Dabei wird die I
 msgstr ""
 
 #: includes/Admin/HelpSection.php:172
-#: includes/Admin/SettingsPage.php:85
+#: includes/Admin/SettingsPage.php:88
 msgid "Zwei-Klick-Lösung aktivieren"
 msgstr ""
 
@@ -711,266 +747,328 @@ msgid "Hinweisfeld mit Schaltfläche anstelle des Widgets."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:179
-msgid "Anbindung an ein Consent-Management (z. B. Complianz)"
+#: includes/Admin/SettingsPage.php:93
+msgid "Hinweis „Eingebunden durch Fabriel Software Team-Manager“ anzeigen"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:180
-msgid "Keine Einstellung, sondern eine Zeile Code in der functions.php des Child-Themes oder in einem kleinen Mu-Plugin."
+msgid "Optionales Häkchen (Opt-in). Standardmäßig ausgeschaltet."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:181
-msgid "Der Filter „fs_tm_load_remote_widgets“ wird vor jeder Widget-Ausgabe geprüft. Gibt er false zurück, entsteht weder ein Widget-Container noch die Zwei-Klick-Box, und das Skript des Anbieters wird nicht eingebunden – es geht keine Anfrage an fussball.de."
+msgid "Blendet unterhalb jeder Karte einen dezenten Hinweis mit Link auf fabrielsoftware.de ein."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:182
-msgid "Beispiel für Complianz: add_filter( 'fs_tm_load_remote_widgets', function ( $enabled ) { return function_exists( 'cmplz_has_consent' ) ? (bool) cmplz_has_consent( 'marketing' ) : $enabled; } ); – Der Filter wird beim Seitenaufbau ausgewertet; hinter einem Seiten-Cache ist die Zwei-Klick-Lösung die verlässlichere Wahl. Blockiert ein Consent-Plugin stattdessen das Skript des Anbieters, lädt das Plugin auch beim Umschalten eines Zeitraums nichts nach."
+msgid "Das Plugin funktioniert ohne diesen Hinweis vollständig. Bei aktiver Zwei-Klick-Lösung erscheint der Link zum Widerruf der Widget-Einwilligung unabhängig davon immer unter Karten mit externem Inhalt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:183
-msgid "Ohne Einwilligung bleibt die Stelle des Widgets leer bzw. zeigt den Hinweis, dass externe Inhalte deaktiviert sind."
+msgid "Dezent gesetzter Textlink am unteren Kartenrand."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:186
+msgid "Anbindung an ein Consent-Management (z. B. Complianz)"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:187
+msgid "Keine Einstellung, sondern eine Zeile Code in der functions.php des Child-Themes oder in einem kleinen Mu-Plugin."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:188
+msgid "Der Filter „fs_tm_load_remote_widgets“ wird vor jeder Widget-Ausgabe geprüft. Gibt er false zurück, entsteht weder ein Widget-Container noch die Zwei-Klick-Box, und das Skript des Anbieters wird nicht eingebunden – es geht keine Anfrage an fussball.de."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:189
-msgid "Block „Spielplan & Tabelle“"
+msgid "Beispiel für Complianz: add_filter( 'fs_tm_load_remote_widgets', function ( $enabled ) { return function_exists( 'cmplz_has_consent' ) ? (bool) cmplz_has_consent( 'marketing' ) : $enabled; } ); – Der Filter wird beim Seitenaufbau ausgewertet; hinter einem Seiten-Cache ist die Zwei-Klick-Lösung die verlässlichere Wahl. Blockiert ein Consent-Plugin stattdessen das Skript des Anbieters, lädt das Plugin auch beim Umschalten eines Zeitraums nichts nach."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:190
-msgid "Einstellungen in der rechten Seitenleiste des Blockeditors, sichtbar bei ausgewähltem Block."
-msgstr ""
-
-#: includes/Admin/HelpSection.php:193
-msgid "Mannschaft auswählen"
-msgstr ""
-
-#: includes/Admin/HelpSection.php:194
-msgid "Entweder „Automatisch (anhand Seite)“ oder eine feste Mannschaft. Die automatische Erkennung ist die empfohlene Einstellung für Mannschaftsseiten."
-msgstr ""
-
-#: includes/Admin/HelpSection.php:195
-msgid "Legt fest, wessen Daten der Block anzeigt."
+msgid "Ohne Einwilligung bleibt die Stelle des Widgets leer bzw. zeigt den Hinweis, dass externe Inhalte deaktiviert sind."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:196
-msgid "Die automatische Erkennung funktioniert nur, wenn der Seite in den Stammdaten einer Mannschaft zugeordnet wurde. Fehlt die Zuordnung, bleibt der Block im Frontend leer. Beim Wechsel der Mannschaft wird der Start-Zeitraum auf „Immer aktuell“ zurückgesetzt."
+msgid "Block „Spielplan & Tabelle“"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:197
-msgid "Der ausgewählte Name erscheint in der Blockvorschau."
+msgid "Einstellungen in der rechten Seitenleiste des Blockeditors, sichtbar bei ausgewähltem Block."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:198
-msgid "Bestimmt Überschrift und Inhalt der Karte."
+#: includes/Admin/HelpSection.php:200
+msgid "Mannschaft auswählen"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:201
-msgid "Ansicht"
+msgid "Entweder „Automatisch (anhand Seite)“ oder eine feste Mannschaft. Die automatische Erkennung ist die empfohlene Einstellung für Mannschaftsseiten."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:202
-msgid "„Spielplan“ oder „Tabelle“."
+msgid "Legt fest, wessen Daten der Block anzeigt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:203
-msgid "Legt fest, welche der beiden hinterlegten IDs verwendet wird."
+msgid "Die automatische Erkennung funktioniert nur, wenn der Seite in den Stammdaten einer Mannschaft zugeordnet wurde. Fehlt die Zuordnung, bleibt der Block im Frontend leer. Beim Wechsel der Mannschaft wird der Start-Zeitraum auf „Immer aktuell“ zurückgesetzt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:204
-msgid "Bestimmt zugleich, welche Zeiträume unter „Start-Zeitraum“ zur Auswahl stehen – nämlich nur solche mit einer passenden ID. Beim Wechsel wird der Start-Zeitraum zurückgesetzt."
+msgid "Der ausgewählte Name erscheint in der Blockvorschau."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:205
-msgid "Wird unter der Mannschaft in der Blockvorschau angezeigt."
+msgid "Bestimmt Überschrift und Inhalt der Karte."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:206
-msgid "Symbol und Kennzeichnung rechts oben auf der Karte sowie der eingebettete Inhalt."
+#: includes/Admin/HelpSection.php:208
+msgid "Ansicht"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:209
-msgid "Start-Zeitraum"
+msgid "„Spielplan“ oder „Tabelle“."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:210
-msgid "„Immer aktuell (Datum)“ ist die empfohlene Einstellung. Ein fester Zeitraum ist nur für Sonderfälle sinnvoll, etwa eine Rückblickseite."
+msgid "Legt fest, welche der beiden hinterlegten IDs verwendet wird."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:211
-msgid "Legt fest, welcher Zeitraum beim Aufruf der Seite vorausgewählt ist."
+msgid "Bestimmt zugleich, welche Zeiträume unter „Start-Zeitraum“ zur Auswahl stehen – nämlich nur solche mit einer passenden ID. Beim Wechsel wird der Start-Zeitraum zurückgesetzt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:212
-msgid "Bei „Immer aktuell“ wählt die Website den Zeitraum anhand des heutigen Datums – der Block braucht beim Saisonwechsel nicht angefasst zu werden. Wird ein fester Zeitraum gewählt, entfällt diese Automatik für diesen Block dauerhaft."
+msgid "Wird unter der Mannschaft in der Blockvorschau angezeigt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:213
-msgid "Auswahlliste mit Bezeichnung und Datumsspanne."
+msgid "Symbol und Kennzeichnung rechts oben auf der Karte sowie der eingebettete Inhalt."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:214
-msgid "Bestimmt lediglich die Vorauswahl. Besucher können über das Auswahlfeld auf der Karte jederzeit einen anderen Zeitraum ansehen."
+#: includes/Admin/HelpSection.php:216
+msgid "Start-Zeitraum"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:217
-#: build/blocks/fussball-widget/index.js:14
-#: build/blocks/tables-overview/index.js:14
-msgid "Header Hintergrundfarbe"
+msgid "„Immer aktuell (Datum)“ ist die empfohlene Einstellung. Ein fester Zeitraum ist nur für Sonderfälle sinnvoll, etwa eine Rückblickseite."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:218
-msgid "Eine Farbe aus der Palette des Themes oder ein eigener Wert. Voreingestellt ist ein dunkles Blau."
+msgid "Legt fest, welcher Zeitraum beim Aufruf der Seite vorausgewählt ist."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:219
-msgid "Grundfarbe der gesamten Karte."
+msgid "Bei „Immer aktuell“ wählt die Website den Zeitraum anhand des heutigen Datums – der Block braucht beim Saisonwechsel nicht angefasst zu werden. Wird ein fester Zeitraum gewählt, entfällt diese Automatik für diesen Block dauerhaft."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:220
-msgid "Über die Kopfzeile liegt eine leichte Abdunklung, damit sie sich vom Inhaltsbereich absetzt. Die Kopfzeile erscheint deshalb etwas dunkler als der gewählte Farbwert."
+msgid "Auswahlliste mit Bezeichnung und Datumsspanne."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:221
-#: includes/Admin/HelpSection.php:229
-#: includes/Admin/HelpSection.php:237
-msgid "Die Blockvorschau übernimmt die Farbe unmittelbar."
+msgid "Bestimmt lediglich die Vorauswahl. Besucher können über das Auswahlfeld auf der Karte jederzeit einen anderen Zeitraum ansehen."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:222
-msgid "Kopfzeile und Rahmen der Karte."
+#: includes/Admin/HelpSection.php:224
+#: build/blocks/fussball-widget/index.js:1
+msgid "Mannschaftsnamen übernehmen"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:225
-#: build/blocks/fussball-widget/index.js:14
-#: build/blocks/tables-overview/index.js:14
-msgid "Header Textfarbe"
+msgid "Schalter im Block „Spielplan & Tabelle“ (Standard: aktiviert)."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:226
-msgid "Eine Farbe mit ausreichendem Kontrast zur Hintergrundfarbe. Voreingestellt ist Weiß."
+msgid "Steuert, ob der Mannschaftsname und das Symbol im Kartenkopf ausgegeben werden."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:227
-msgid "Farbe von Überschrift, Symbol und Auswahlfeld in der Kopfzeile."
+msgid "Sinnvoll zu deaktivieren, wenn der Seiten- oder Abschnittstitel darüber bereits den Mannschaftsnamen nennt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:228
-msgid "Gilt auch für den Link auf die Mannschaftsseite, sofern eine zugeordnet ist."
+msgid "Blendet Titel und Symbol in der Vorschau ein oder aus."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:230
-msgid "Sämtliche Beschriftungen in der Kopfzeile."
+#: includes/Admin/HelpSection.php:229
+msgid "Zeigt oder verbirgt den Namen in der Kartenkopfzeile."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:232
+#: includes/Admin/HelpSection.php:279
+#: build/design.js:1
+msgid "Farbschema"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:233
-#: build/blocks/fussball-widget/index.js:14
-#: build/blocks/tables-overview/index.js:14
-msgid "Inhalt Hintergrundfarbe (Body)"
+msgid "„Zentrales Design“, „Hell“, „Dunkel“ oder „Eigene Farben“."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:234
-msgid "Die Hintergrundfarbe hinter dem eingebetteten Widget. Voreingestellt ist Weiß."
+msgid "Bestimmt Kartenkopf und Inhaltsfläche. Schrift-, Linien- und Plakettenfarben werden daraus berechnet und halten den Mindestkontrast nach WCAG 2.1 AA ein."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:235
-msgid "Färbt den Inhaltsbereich der Karte."
+msgid "„Zentrales Design“ folgt der Vorgabe des Add-ons; ohne Add-on gilt das dunkle Blau der Voreinstellung. Erst „Eigene Farben“ blendet die Farbfelder ein."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:236
-msgid "Das Widget selbst wird von fussball.de geliefert und behält sein eigenes Erscheinungsbild. Ein sehr dunkler Wert kann die Lesbarkeit an den Rändern beeinträchtigen."
+msgid "Die Blockvorschau zeigt die berechneten Farben unmittelbar."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:238
-msgid "Fläche rund um den eingebetteten Spielplan oder die Tabelle."
+#: includes/Admin/HelpSection.php:237
+msgid "Gesamte Karte."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:240
+#: build/design.js:1
+msgid "Kartenkopf"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:241
+msgid "Eine Farbe aus der Palette des Themes oder ein eigener Wert. Nur bei „Eigene Farben“ sichtbar."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:242
+msgid "Grundfarbe der gesamten Karte."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:243
+msgid "Über der Kopfzeile liegt eine leichte Abstufung, damit sie sich vom Inhaltsbereich absetzt. Sie erscheint deshalb etwas kräftiger als der gewählte Wert."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:244
-msgid "Block „Tabellen-Übersicht (Grid)“"
+#: includes/Admin/HelpSection.php:252
+msgid "Die Blockvorschau übernimmt die Farbe unmittelbar."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:245
-msgid "Zeigt automatisch die aktuellen Ligatabellen aller Mannschaften an, für die eine Tabellen-ID hinterlegt ist. Dieser Block benötigt keine Mannschaftsauswahl."
+msgid "Kopfzeile und Rahmen der Karte."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:248
-#: build/blocks/tables-overview/index.js:14
-msgid "Spalten"
+#: build/design.js:1
+msgid "Inhaltsfläche"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:249
-msgid "Eine, zwei oder drei Spalten für die Darstellung auf großen Bildschirmen."
+msgid "Die Fläche hinter dem eingebetteten Widget. Nur bei „Eigene Farben“ sichtbar."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:250
-msgid "Legt die Rasterbreite fest."
+msgid "Färbt den Inhaltsbereich der Karte. Ein dunkler Wert stellt alle Beschriftungen selbsttätig auf helle Schrift um."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:251
-msgid "Auf schmaleren Bildschirmen reduziert sich das Raster automatisch: drei Spalten werden unterhalb von 992 Pixeln zu zwei, unterhalb von 768 Pixeln wird stets einspaltig dargestellt."
-msgstr ""
-
-#: includes/Admin/HelpSection.php:252
-msgid "Die gewählte Anzahl wird in der Blockvorschau genannt."
+msgid "Das Widget selbst wird von fussball.de geliefert und behält sein eigenes Erscheinungsbild — es folgt der Farbwahl nicht."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:253
-msgid "Anordnung der Tabellenkarten."
+msgid "Fläche rund um den eingebetteten Spielplan oder die Tabelle."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:256
-#: build/blocks/fussball-widget/index.js:14
-#: build/blocks/tables-overview/index.js:14
-msgid "Farbeinstellungen"
+#: build/design.js:1
+msgid "Schrift im Kartenkopf (optional)"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:257
-msgid "Wie beim Block „Spielplan & Tabelle“: Hintergrund- und Textfarbe der Kopfzeile sowie Hintergrundfarbe des Inhaltsbereichs."
+msgid "Nur ausfüllen, wenn die berechnete Schriftfarbe nicht passt."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:258
-msgid "Gilt einheitlich für alle Karten des Rasters."
+msgid "Ersetzt die berechnete Schriftfarbe der Kopfzeile."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:259
-msgid "Eine getrennte Einfärbung einzelner Karten ist nicht vorgesehen. Die Kopfzeilen aller Karten einer Zeile werden automatisch auf gleiche Höhe gebracht."
+msgid "Reicht der Kontrast zum Kartenkopf nicht aus, weist der Blockeditor darauf hin. Ein leeres Feld ist der sichere Weg."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:260
-msgid "Die Blockvorschau übernimmt die Farben unmittelbar."
+msgid "Warnhinweis bei zu geringem Kontrast."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:261
-msgid "Alle Karten des Rasters."
+msgid "Sämtliche Beschriftungen in der Kopfzeile."
 msgstr ""
 
-#: includes/Admin/HelpSection.php:270
-msgid "Eingabe"
+#: includes/Admin/HelpSection.php:267
+msgid "Block „Tabellen-Übersicht (Grid)“"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:268
+msgid "Zeigt automatisch die aktuellen Ligatabellen aller Mannschaften an, für die eine Tabellen-ID hinterlegt ist. Dieser Block benötigt keine Mannschaftsauswahl."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:271
-msgid "Wirkung"
+#: build/blocks/tables-overview/index.js:1
+msgid "Spalten"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:272
-msgid "Wechselwirkungen"
+msgid "Eine, zwei oder drei Spalten für die Darstellung auf großen Bildschirmen."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:273
-msgid "Im Blockeditor"
+msgid "Legt die Rasterbreite fest."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:274
+msgid "Auf schmaleren Bildschirmen reduziert sich das Raster automatisch: drei Spalten werden unterhalb von 992 Pixeln zu zwei, unterhalb von 768 Pixeln wird stets einspaltig dargestellt."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:275
+msgid "Die gewählte Anzahl wird in der Blockvorschau genannt."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:276
+msgid "Anordnung der Tabellenkarten."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:280
+msgid "Wie beim Block „Spielplan & Tabelle“: zentrale Vorgabe, hell, dunkel oder eigene Flächenfarben."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:281
+msgid "Gilt einheitlich für alle Karten des Rasters."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:282
+msgid "Eine getrennte Einfärbung einzelner Karten ist nicht vorgesehen. Die Kopfzeilen aller Karten einer Zeile werden automatisch auf gleiche Höhe gebracht."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:283
+msgid "Die Blockvorschau übernimmt die Farben unmittelbar."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:284
+msgid "Alle Karten des Rasters."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:293
+msgid "Eingabe"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:294
+msgid "Wirkung"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:295
+msgid "Wechselwirkungen"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:296
+msgid "Im Blockeditor"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:297
 msgid "Im Frontend"
 msgstr ""
 
-#: includes/Admin/HelpSection.php:285
+#: includes/Admin/HelpSection.php:308
 msgid "Handbuch & Feldreferenz"
 msgstr ""
 
-#: includes/Admin/HelpSection.php:291
+#: includes/Admin/HelpSection.php:314
 msgid "Jedes Eingabefeld dieses Plugins ist hier erklärt: was einzutragen ist, welche Wechselwirkungen bestehen und wo sich die Einstellung im Blockeditor und auf der Website auswirkt."
-msgstr ""
-
-#: includes/Admin/Layout.php:26
-msgid "Teams & Widgets"
 msgstr ""
 
 #: includes/Admin/Layout.php:55
@@ -997,307 +1095,347 @@ msgstr ""
 msgid "Spenden"
 msgstr ""
 
-#: includes/Admin/Notices.php:18
+#: includes/Admin/Notices.php:54
 msgid "Mannschaft gelöscht."
 msgstr ""
 
-#: includes/Admin/Notices.php:19
+#: includes/Admin/Notices.php:55
 msgid "Mannschaft und Zeiträume gespeichert."
 msgstr ""
 
-#: includes/Admin/Notices.php:20
+#: includes/Admin/Notices.php:56
 msgid "Neue Mannschaft angelegt. Trage nun die Widget-IDs ein."
 msgstr ""
 
-#: includes/Admin/Notices.php:21
+#: includes/Admin/Notices.php:57
 msgid "Datenschutz-Einstellungen gespeichert."
 msgstr ""
 
-#: includes/Admin/Notices.php:22
+#: includes/Admin/Notices.php:58
 msgid "Der Stand vor dem letzten Import wurde wiederhergestellt."
 msgstr ""
 
-#: includes/Admin/Notices.php:34
+#. translators: %s: comma-separated list of team names
+#: includes/Admin/Notices.php:77
+#, php-format
+msgid "Hinweis: Die zugeordnete Seite wird bereits von einer anderen Mannschaft verwendet (%s). Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft."
+msgstr ""
+
+#: includes/Admin/Notices.php:81
+msgid "Hinweis: Die zugeordnete Seite wird bereits von einer anderen Mannschaft verwendet. Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft."
+msgstr ""
+
+#: includes/Admin/Notices.php:89
 msgid "Sicherung eingespielt: vorhandene Mannschaften wurden ergänzt bzw. aktualisiert."
 msgstr ""
 
-#: includes/Admin/Notices.php:35
+#: includes/Admin/Notices.php:90
 msgid "Sicherung eingespielt: der bisherige Bestand wurde ersetzt."
 msgstr ""
 
-#: includes/Admin/Notices.php:44
+#: includes/Admin/Notices.php:99
 msgid "Import rückgängig machen"
 msgstr ""
 
-#: includes/Admin/Notices.php:51
+#: includes/Admin/Notices.php:106
 msgid "Eine Mannschaft mit diesem Kürzel existiert bereits."
 msgstr ""
 
-#: includes/Admin/Notices.php:52
+#: includes/Admin/Notices.php:107
 msgid "Ungültige JSON-Datei oder Datei zu groß."
 msgstr ""
 
-#: includes/Admin/Notices.php:53
+#: includes/Admin/Notices.php:108
 msgid "Die Sicherung konnte nicht eingespielt werden. Möglicherweise stammt sie aus einer neueren Version."
 msgstr ""
 
-#: includes/Admin/Notices.php:54
+#: includes/Admin/Notices.php:109
+msgid "Import abgebrochen: Die Datei enthält ungültige Angaben."
+msgstr ""
+
+#: includes/Admin/Notices.php:110
 msgid "Bitte einen Namen für die Mannschaft eingeben."
 msgstr ""
 
-#: includes/Admin/Notices.php:55
+#: includes/Admin/Notices.php:111
 msgid "Es ist kein Wiederherstellungspunkt mehr vorhanden."
 msgstr ""
 
-#: includes/Admin/Notices.php:56
+#: includes/Admin/Notices.php:112
 msgid "Speichern abgebrochen. Bitte die rot markierten Felder korrigieren; die Eingaben wurden beibehalten."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:77
+#: includes/Admin/SettingsPage.php:80
 msgid "Spielpläne und Tabellen werden vom externen Anbieter fussball.de geladen. Dabei wird die IP-Adresse der Besucher an den Anbieter übertragen."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:86
+#: includes/Admin/SettingsPage.php:89
 msgid "Externe Inhalte werden erst nach ausdrücklicher Bestätigung durch den Besucher geladen. Die Einstellung gilt für alle Widgets."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:90
-msgid "Hinweis „Eingebunden durch Fabriel Software Team-Manager“ anzeigen"
-msgstr ""
-
-#: includes/Admin/SettingsPage.php:91
+#: includes/Admin/SettingsPage.php:94
 msgid "Blendet unter jeder Karte im Frontend einen Hinweis mit Link auf die Herstellerseite ein. Standardmäßig ausgeschaltet; das Plugin funktioniert ohne diesen Hinweis vollständig."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:93
+#: includes/Admin/SettingsPage.php:96
 msgid "Einstellung speichern"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:108
+#: includes/Admin/SettingsPage.php:111
 msgid "Datensicherung: Teams & Widgets"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:114
+#: includes/Admin/SettingsPage.php:117
 msgid "Teams exportieren"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:117
+#: includes/Admin/SettingsPage.php:120
 msgid "Lade alle Mannschaften, Zeiträume und Widget-Zuordnungen als JSON-Sicherung herunter."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:121
+#: includes/Admin/SettingsPage.php:124
 msgid "Sicherung herunterladen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:128
+#: includes/Admin/SettingsPage.php:131
 msgid "Teams wiederherstellen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:131
+#: includes/Admin/SettingsPage.php:134
 msgid "Spiele eine zuvor exportierte JSON-Datei wieder ein."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:139
+#: includes/Admin/SettingsPage.php:142
 msgid "Ergänzen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:140
+#: includes/Admin/SettingsPage.php:143
 msgid "Mannschaften aus der Datei werden hinzugefügt oder aktualisiert. Vorhandene, die nicht in der Datei stehen, bleiben erhalten."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:144
+#: includes/Admin/SettingsPage.php:147
 msgid "Ersetzen"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:145
+#: includes/Admin/SettingsPage.php:148
 msgid "Der komplette Bestand wird durch den Inhalt der Datei ersetzt. Der bisherige Stand lässt sich direkt danach einmalig wiederherstellen."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:150
+#: includes/Admin/SettingsPage.php:153
 msgid "JSON einspielen"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:117
+#: includes/Blocks/BlockRegistrar.php:121
 msgid "Inhalte werden geladen …"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:118
-#: includes/Blocks/BlockRegistrar.php:201
+#: includes/Blocks/BlockRegistrar.php:122
+#: includes/Blocks/BlockRegistrar.php:281
 msgid "An dieser Stelle wird ein Inhalt des externen Anbieters fussball.de eingebunden. Beim Laden werden Daten – unter anderem Ihre IP-Adresse – an den Anbieter übertragen."
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:119
-#: includes/Blocks/BlockRegistrar.php:202
+#: includes/Blocks/BlockRegistrar.php:123
+#: includes/Blocks/BlockRegistrar.php:282
 msgid "Auswahl für diesen Browser merken"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:120
-#: includes/Blocks/BlockRegistrar.php:203
+#: includes/Blocks/BlockRegistrar.php:124
+#: includes/Blocks/BlockRegistrar.php:283
 msgid "Inhalt laden"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:121
-#: includes/Blocks/BlockRegistrar.php:207
+#: includes/Blocks/BlockRegistrar.php:125
+#: includes/Blocks/BlockRegistrar.php:288
 msgid "Zur Website des Anbieters"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:131
-#: build/blocks/fussball-widget/index.js:14
+#: includes/Blocks/BlockRegistrar.php:126
+msgid "öffnet in neuem Tab"
+msgstr ""
+
+#: includes/Blocks/BlockRegistrar.php:127
+msgid "Eingebunden durch"
+msgstr ""
+
+#: includes/Blocks/BlockRegistrar.php:128
+msgid "Team-Manager"
+msgstr ""
+
+#: includes/Blocks/BlockRegistrar.php:129
+msgid "Widget-Einwilligung zurücksetzen"
+msgstr ""
+
+#: includes/Blocks/BlockRegistrar.php:220
+#: build/blocks/fussball-widget/index.js:1
 msgid "Automatisch (anhand Seite)"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:131
-#: build/blocks/fussball-widget/index.js:14
+#: includes/Blocks/BlockRegistrar.php:222
+#: build/blocks/fussball-widget/index.js:1
 msgid "Automatisch (aktuelle Seite)"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:152
-#: includes/Blocks/BlockRegistrar.php:313
-#: build/blocks/fussball-widget/index.js:14
+#: includes/Blocks/BlockRegistrar.php:237
+#: includes/Blocks/BlockRegistrar.php:387
+#: build/blocks/fussball-widget/index.js:1
 msgid "Spielplan"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:153
-#: includes/Blocks/BlockRegistrar.php:313
-#: build/blocks/fussball-widget/index.js:14
+#: includes/Blocks/BlockRegistrar.php:238
+#: includes/Blocks/BlockRegistrar.php:387
+#: build/blocks/fussball-widget/index.js:1
 msgid "Tabelle"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:176
+#: includes/Blocks/BlockRegistrar.php:249
 msgid "Für diesen Zeitraum ist kein Widget hinterlegt."
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:179
+#: includes/Blocks/BlockRegistrar.php:252
 msgid "Das Laden externer Inhalte ist auf dieser Website deaktiviert."
 msgstr ""
 
+#: includes/Blocks/BlockRegistrar.php:287
+msgid "Zur Website des Anbieters (öffnet in neuem Tab)"
+msgstr ""
+
 #. translators: %s: label of the displayed period
-#: includes/Blocks/BlockRegistrar.php:219
+#: includes/Blocks/BlockRegistrar.php:300
 #, php-format
 msgid "Für den heutigen Tag ist kein Zeitraum hinterlegt. Angezeigt wird der zuletzt gepflegte Zeitraum: %s"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:222
+#: includes/Blocks/BlockRegistrar.php:303
 msgid "Letzter Zeitraum"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:272
+#: includes/Blocks/BlockRegistrar.php:354
 msgid "Ab"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:276
+#: includes/Blocks/BlockRegistrar.php:358
 msgid "Aktuell"
 msgstr ""
 
-#: includes/Blocks/BlockRegistrar.php:332
+#: includes/Blocks/BlockRegistrar.php:406
 msgid "Zeitraum auswählen"
 msgstr ""
 
-#: includes/Data/TeamRepository.php:35
+#: includes/Data/TeamRepository.php:36
 msgid "Mannschaften"
 msgstr ""
 
-#: includes/Data/TeamRepository.php:77
+#: includes/Data/TeamRepository.php:78
 msgid "Standard-Zeitraum"
 msgstr ""
 
-#: includes/Data/TeamRepository.php:97
+#: includes/Data/TeamRepository.php:98
 msgid "1. Mannschaft"
 msgstr ""
 
-#: includes/Data/TeamRepository.php:232
+#: includes/Data/TeamRepository.php:254
 msgid "Ungültiges Kürzel."
 msgstr ""
 
 #. translators: 1: period label, 2: entered value
-#: includes/Data/TeamRepository.php:392
-#: build/admin.js:20
-#, php-format,js-format
+#: includes/Data/TeamRepository.php:416
+#: build/admin.js:1
+#, php-format, js-format
 msgid "Ungültige Spielplan-ID im Zeitraum „%1$s“ (%2$s)."
 msgstr ""
 
 #. translators: 1: period label, 2: entered value
-#: includes/Data/TeamRepository.php:396
-#: build/admin.js:21
-#, php-format,js-format
+#: includes/Data/TeamRepository.php:420
+#: build/admin.js:1
+#, php-format, js-format
 msgid "Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s)."
 msgstr ""
 
+#. translators: 1: period label, 2: end date, 3: start date
+#: includes/Data/TeamRepository.php:424
+#: build/admin.js:1
+#, php-format, js-format
+msgid "Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s)."
+msgstr ""
+
 #. translators: 1: earlier period label, 2: following period label
-#: includes/Data/TeamRepository.php:431
+#: includes/Data/TeamRepository.php:460
 #, php-format
 msgid "Zeitraum „%1$s“ benötigt ein Enddatum, da danach „%2$s“ folgt."
 msgstr ""
 
 #. translators: 1: earlier period label, 2: its end date, 3: following period label, 4: its start date
-#: includes/Data/TeamRepository.php:434
-#: build/admin.js:16
-#, php-format,js-format
+#: includes/Data/TeamRepository.php:463
+#: build/admin.js:1
+#, php-format, js-format
 msgid "Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s)."
 msgstr ""
 
-#: includes/Data/TeamRepository.php:538
+#: includes/Data/TeamRepository.php:583
 msgid "Kein Zeitraum"
 msgstr ""
 
-#: includes/Data/TeamRepository.php:548
+#: includes/Data/TeamRepository.php:593
 msgid "Aktueller Zeitraum"
 msgstr ""
 
 #. translators: %s: current PHP version
-#: includes/Plugin.php:43
+#: includes/Plugin.php:44
 #, php-format
-msgid "Fabriel Software Team-Manager erfordert mindestens PHP Version 7.4. Auf Ihrem Server läuft PHP Version %s."
+msgid "Fabriel Team Manager erfordert mindestens PHP Version 7.4. Auf Ihrem Server läuft PHP Version %s."
 msgstr ""
 
-#: includes/Plugin.php:46
-#: includes/Plugin.php:60
+#: includes/Plugin.php:47
+#: includes/Plugin.php:61
 msgid "Plugin-Aktivierungsfehler"
 msgstr ""
 
 #. translators: %s: current WordPress version
-#: includes/Plugin.php:57
+#: includes/Plugin.php:58
 #, php-format
 msgid "Fabriel Team Manager erfordert mindestens WordPress Version 6.1. Auf Ihrer Website läuft WordPress Version %s."
 msgstr ""
 
-#: build/admin.js:14
+#: build/admin.js:1
 msgid "Fehler:"
 msgstr ""
 
-#: build/admin.js:14
+#: build/admin.js:1
 msgid "Erfolg:"
 msgstr ""
 
-#: build/admin.js:14
+#: build/admin.js:1
 msgid "Hinweis:"
 msgstr ""
 
-#: build/admin.js:14
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Unbenannter Zeitraum"
 msgstr ""
 
 #. translators: 1: earlier period label, 2: following period label
-#: build/admin.js:18
+#: build/admin.js:1
 #, js-format
 msgid "„%1$s“ hat kein Enddatum, obwohl danach „%2$s“ folgt."
 msgstr ""
 
-#: build/admin.js:18
+#: build/admin.js:1
+msgid "Ungültiger Zeitraum"
+msgstr ""
+
+#: build/admin.js:1
 msgid "Zeitüberlappung"
 msgstr ""
 
-#: build/admin.js:18
+#: build/admin.js:1
 msgid "Reihenfolge der Mannschaften aktualisiert!"
 msgstr ""
 
-#: build/admin.js:18
+#: build/admin.js:1
 msgid "einer Mannschaft"
 msgstr ""
 
 #. translators: %s: team name
-#: build/admin.js:19
+#: build/admin.js:1
 #, js-format
 msgid ""
 "Achtung: Sie haben ungespeicherte Änderungen in „%s“.\n"
@@ -1307,174 +1445,182 @@ msgid ""
 "Möchten Sie fortfahren und die Änderungen verwerfen?"
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Teamdaten werden geladen …"
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Fehler beim Nachladen der Daten."
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Netzwerkfehler beim Laden."
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Möchten Sie alle ungespeicherten Änderungen in diesem Team verwerfen?"
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Änderungen wurden verworfen."
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Sie haben ungespeicherte Änderungen in diesem Team. Möchten Sie es wirklich zuklappen und die Änderungen verwerfen?"
 msgstr ""
 
-#: build/admin.js:19
+#: build/admin.js:1
 msgid "Unbenanntes Team"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Speichern blockiert:"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Speichern blockiert: Bitte korrigiere die rot markierten Zeiträume."
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Neuer Zeitraum"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Neu (ungespeichert)"
 msgstr ""
 
-#: build/admin.js:21
-msgid "Löschen"
-msgstr ""
-
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Wird im Frontend-Dropdown und im Header angezeigt."
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Datum, ab dem die Website automatisch umschaltet."
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Enddatum."
 msgstr ""
 
-#: build/admin.js:21
-msgid "UUID aus dem Einbettungscode von fussball.de (data-type „team-matches\")."
-msgstr ""
-
-#: build/admin.js:21
-msgid "UUID aus dem Einbettungscode von fussball.de (data-type „table\")."
-msgstr ""
-
-#: build/admin.js:21
-msgid "Testen"
-msgstr ""
-
-#: build/admin.js:21
-msgid "Schaltet den Widget-Typ von „team-matches\" auf „club-matches\" um."
-msgstr ""
-
-#: build/admin.js:21
-msgid "z. B. 01234567-89ab-cdef-0123-456789abcdef"
-msgstr ""
-
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Möchten Sie diesen Zeitraum wirklich löschen?"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Bitte zuerst eine UUID in das Feld eintragen."
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid "Ungültiges UUID-Format (erwartet: 36 Zeichen mit Bindestrichen)."
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid ""
 "Achtung: Im Modus „Ersetzen\" wird der komplette aktuelle Bestand durch den Inhalt der Datei ersetzt.\n"
 "\n"
 "Möchten Sie das Backup jetzt einspielen?"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:1
 msgid ""
 "Die Mannschaften aus der Datei werden hinzugefügt bzw. aktualisiert.\n"
 "\n"
 "Möchten Sie das Backup jetzt einspielen?"
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Immer aktuell (Datum)"
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Mannschaft auswählen:"
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Wähle ein festes Team oder die automatische Erkennung anhand der aktuellen Seite."
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Ansicht:"
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Bestimmt, ob der Spielplan oder die Ligatabelle geladen werden soll."
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Start-Zeitraum:"
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Immer aktuell wählt automatisch den passenden Zeitraum anhand des Datums."
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
-msgid "Mannschaftsnamen übernehmen"
-msgstr ""
-
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Bestimmt, ob der Mannschaftsname im Widget-Kartenheader im Frontend angezeigt wird."
 msgstr ""
 
-#: build/blocks/fussball-widget/index.js:14
+#: build/blocks/fussball-widget/index.js:1
 msgid "Mannschaft:"
 msgstr ""
 
-#: build/blocks/tables-overview/index.js:14
+#: build/blocks/tables-overview/index.js:1
 msgid "Layout Einstellungen"
 msgstr ""
 
-#: build/blocks/tables-overview/index.js:14
+#: build/blocks/tables-overview/index.js:1
 msgid "Spalten:"
 msgstr ""
 
-#: build/blocks/tables-overview/index.js:14
+#: build/blocks/tables-overview/index.js:1
 msgid "Anzahl der Spalten auf Desktop-Bildschirmen."
 msgstr ""
 
-#: build/blocks/tables-overview/index.js:14
+#: build/blocks/tables-overview/index.js:1
 msgid "Spalte"
 msgstr ""
 
-#: build/blocks/tables-overview/index.js:14
+#: build/blocks/tables-overview/index.js:1
+msgid "Tabellen-Übersicht (Grid)"
+msgstr ""
+
+#: build/blocks/tables-overview/index.js:1
 msgid "Raster-Ansicht"
 msgstr ""
 
-#: build/blocks/tables-overview/index.js:14
+#: build/blocks/tables-overview/index.js:1
 msgid "Zeigt alle aktiven Tabellen automatisch gruppiert an."
+msgstr ""
+
+#: build/design.js:1
+msgid "Zentrales Design"
+msgstr ""
+
+#: build/design.js:1
+msgid "Hell"
+msgstr ""
+
+#: build/design.js:1
+msgid "Dunkel"
+msgstr ""
+
+#: build/design.js:1
+msgid "Eigene Farben"
+msgstr ""
+
+#: build/design.js:1
+msgid "Schrift-, Linien- und Plakettenfarben werden aus den Flächen berechnet und bleiben dadurch immer lesbar."
+msgstr ""
+
+#: build/design.js:1
+msgid "Farben"
+msgstr ""
+
+#: build/design.js:1
+msgid "Flächen"
+msgstr ""
+
+#: build/design.js:1
+msgid "Diese Schriftfarbe ist auf dem gewählten Kartenkopf schwer lesbar. Feld leeren, dann wird eine lesbare Farbe berechnet."
 msgstr ""
 
 #: build/blocks/fussball-widget/block.json

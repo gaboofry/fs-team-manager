@@ -7,9 +7,12 @@ use FabrielSoftware\TeamManager\Design\Scheme;
 if (!defined('ABSPATH')) exit;
 
 class BlockRegistrar {
+    private static $widget_editor_handle = '';
+
     public static function init() {
         add_filter('block_categories_all', array(__CLASS__, 'addCategory'), 10, 2);
         add_action('init', array(__CLASS__, 'registerBlocks'));
+        add_action('enqueue_block_editor_assets', array(__CLASS__, 'localizeBlockEditorData'));
     }
 
     public static function addCategory($categories, $block_editor_context = null) {
@@ -121,6 +124,9 @@ class BlockRegistrar {
                 'consentButton'       => __('Inhalt laden', 'fabriel-team-manager'),
                 'consentProviderLink' => __('Zur Website des Anbieters', 'fabriel-team-manager'),
                 'newTab'              => __('öffnet in neuem Tab', 'fabriel-team-manager'),
+                'attributionPrefix'   => __('Eingebunden durch', 'fabriel-team-manager'),
+                'attributionSuffix'   => __('Team-Manager', 'fabriel-team-manager'),
+                'consentReset'        => __('Widget-Einwilligung zurücksetzen', 'fabriel-team-manager'),
             ),
         ));
     }
@@ -175,18 +181,6 @@ class BlockRegistrar {
         self::registerFrontendAssets();
         self::registerDesignScript();
 
-        $teams = TeamRepository::getSavedTeams();
-        $teams_data = array();
-        $options = array(array('label' => '⚡ ' . __('Automatisch (anhand Seite)', 'fabriel-team-manager'), 'value' => 'auto', 'cleanName' => __('Automatisch (aktuelle Seite)', 'fabriel-team-manager')));
-        
-        foreach ($teams as $slug => $data) {
-            $options[] = array('label' => '👉 ' . $data['name'], 'value' => $slug, 'cleanName' => $data['name']);
-            $teams_data[$slug] = array(
-                'name'    => $data['name'],
-                'periods' => !empty($data['periods']) ? $data['periods'] : array()
-            );
-        }
-
         // 1. Spielplan/Tabellen-Block
         $widget_meta = FS_TM_PATH . 'build/blocks/fussball-widget';
         if (file_exists($widget_meta . '/block.json')) {
@@ -194,15 +188,8 @@ class BlockRegistrar {
                 'render_callback' => array(__CLASS__, 'renderSingleWidget')
             )));
             if ($widget_handle) {
+                self::$widget_editor_handle = $widget_handle;
                 wp_set_script_translations($widget_handle, 'fabriel-team-manager', FS_TM_PATH . 'languages');
-                wp_localize_script($widget_handle, 'fsTmBlockData', apply_filters('fs_tm_block_editor_data', array(
-                    'teamOptions' => $options,
-                    'teamsData'   => $teams_data,
-                    'viewOptions' => array(
-                        array('label' => '📅 ' . __('Spielplan', 'fabriel-team-manager'), 'value' => 'matches'),
-                        array('label' => '🏆 ' . __('Tabelle', 'fabriel-team-manager'), 'value' => 'table')
-                    )
-                ), $teams));
             }
         }
 
@@ -218,6 +205,39 @@ class BlockRegistrar {
         }
 
         do_action('fs_tm_register_addon_blocks');
+    }
+
+    /**
+     * Stellt Mannschaftsdaten für den Blockeditor erst dann bereit, wenn der Editor
+     * tatsächlich geladen wird (spart Datenbankabfragen im öffentlichen Frontend).
+     */
+    public static function localizeBlockEditorData() {
+        if (self::$widget_editor_handle === '') return;
+
+        $teams      = TeamRepository::getSavedTeams();
+        $teams_data = array();
+        $options    = array(array(
+            'label'     => '⚡ ' . __('Automatisch (anhand Seite)', 'fabriel-team-manager'),
+            'value'     => 'auto',
+            'cleanName' => __('Automatisch (aktuelle Seite)', 'fabriel-team-manager'),
+        ));
+
+        foreach ($teams as $slug => $data) {
+            $options[] = array('label' => '👉 ' . $data['name'], 'value' => $slug, 'cleanName' => $data['name']);
+            $teams_data[$slug] = array(
+                'name'    => $data['name'],
+                'periods' => !empty($data['periods']) ? $data['periods'] : array(),
+            );
+        }
+
+        wp_localize_script(self::$widget_editor_handle, 'fsTmBlockData', apply_filters('fs_tm_block_editor_data', array(
+            'teamOptions' => $options,
+            'teamsData'   => $teams_data,
+            'viewOptions' => array(
+                array('label' => '📅 ' . __('Spielplan', 'fabriel-team-manager'), 'value' => 'matches'),
+                array('label' => '🏆 ' . __('Tabelle', 'fabriel-team-manager'), 'value' => 'table'),
+            ),
+        ), $teams));
     }
 
     /**
@@ -324,12 +344,13 @@ class BlockRegistrar {
             $is_fallback = $resolved['is_fallback'];
         }
 
+        $date_format     = get_option('date_format') ?: 'd.m.Y';
         $available_items = array();
         foreach ($merged_periods as $idx => $mp) {
             $is_matching_today = TeamRepository::isPeriodActive($mp, $today);
 
-            $from_fmt = !empty($mp['valid_from']) ? date_i18n('d.m.Y', strtotime($mp['valid_from'])) : '';
-            $to_fmt   = !empty($mp['valid_to']) ? date_i18n('d.m.Y', strtotime($mp['valid_to'])) : '';
+            $from_fmt = !empty($mp['valid_from']) ? date_i18n($date_format, strtotime($mp['valid_from'])) : '';
+            $to_fmt   = !empty($mp['valid_to']) ? date_i18n($date_format, strtotime($mp['valid_to'])) : '';
             $date_str = ($from_fmt && $to_fmt) ? $from_fmt . ' – ' . $to_fmt : ($from_fmt ? __('Ab', 'fabriel-team-manager') . ' ' . $from_fmt : '');
 
             $label = $mp['label'];

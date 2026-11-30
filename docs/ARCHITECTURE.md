@@ -47,18 +47,20 @@ Schlägt eine Prüfung fehl, wird das Plugin deaktiviert und ein `wp_die()` mit
 
 Hängt an `plugins_loaded` (Priorität: Standard = 10). Reihenfolge:
 
-1. `load_plugin_textdomain('fabriel-team-manager', …)`
-2. `Data\TeamRepository::init()` — registriert den Post-Type und prüft die Version
-3. `Admin\AdminPage::init()` — Menü, Assets, AJAX, `admin_init`-Handler
-4. `Admin\SettingsPage::init()` — `admin_init`-Handler für die Einstellungsseite
-5. `Blocks\BlockRegistrar::init()` — Blockkategorie + `init`-Registrierung
+1. `Data\TeamRepository::init()` — registriert den Post-Type und prüft die Version
+2. `Admin\AdminPage::init()` — Menü, Assets, AJAX, `admin_init`-Handler
+3. `Admin\SettingsPage::init()` — `admin_init`-Handler für die Einstellungsseite
+4. `Blocks\BlockRegistrar::init()` — Blockkategorie, `init`-Registrierung + Editor-Daten auf `enqueue_block_editor_assets`
+5. `Design\StyleProvider::init()` — zentrale `:root`-CSS-Variablen für Frontend & Editor
 6. `do_action('fs_tm_loaded', self::API_VERSION)` — Startpunkt für Add-ons
+
+*(Hinweis: Übersetzungen lädt WordPress seit 4.6 für WordPress.org-Plugins automatisch; Skript-Übersetzungen registriert `BlockRegistrar`/`AdminPage` per `wp_set_script_translations()`.)*
 
 ### 2.3 Versionierung
 
 | Konstante / Option | Zweck |
 | --- | --- |
-| `FS_TM_VERSION` | Aktuelle Plugin-Version (z. B. `1.2.2`) |
+| `FS_TM_VERSION` | Aktuelle Plugin-Version (z. B. `1.2.6`) |
 | `Plugin::API_VERSION` | Stabile API-Version für Add-on-Kompatibilitätsprüfung |
 | Option `fs_tm_version` | Zuletzt migrierte Version; wird bei Update verglichen |
 
@@ -215,6 +217,7 @@ Datumsfeldern.
 | Methode | Zweck |
 | --- | --- |
 | `isPeriodActive($period, $date)` | Gilt der Zeitraum am Stichtag? |
+| `periodStatus($period, $date)` | Liefert den Status eines Zeitraums (`active`, `future`, `past`) |
 | `resolvePeriodIndex($periods, $date)` | Index des heute gültigen Zeitraums; Fallback: zuletzt gültiger (`is_fallback = true`) |
 | `getMergedPeriodsForView($team, $view)` | Zeiträume mit gleicher UUID werden zu einem Eintrag zusammengefasst |
 | `getActiveTeamIds($team, $date)` | Aktive IDs inkl. `period_label` und `is_fallback` |
@@ -305,7 +308,8 @@ Klassen, sondern ausschließlich über diese neutralen Hooks und Filter.
 | `fs_tm_admin_pages` | Filter: Seitenliste der Navigation |
 | `fs_tm_team_edit_sections_before` | Vor den Core-Sektionen der Mannschaftskarte |
 | `fs_tm_team_edit_sections` | Nach den Core-Sektionen, vor der Action-Bar |
-| `fs_tm_team_form_saved` | Nach erfolgreichem Speichern einer Mannschaft |
+| `fs_tm_team_saved` | Nach `saveTeam()` (erstellt oder aktualisiert) |
+| `fs_tm_team_form_saved` | Nach erfolgreichem Speichern einer Mannschaft im Formular |
 | `fs_tm_team_data` | Filter: Reichert einen Mannschaftsdatensatz an |
 | `fs_tm_export_team_entry` | Filter: Nimmt Add-on-Angaben in den Export auf |
 | `fs_tm_before_team_deleted` | Vor der Löschung einer Mannschaft |
@@ -415,6 +419,7 @@ die Daten übernommen — der Nutzer verliert seine Eingaben nicht.
   - `blocks/tables-overview/index`
   - `admin`
   - `frontend`
+  - `design` (Handle `fs-tm-design-js` für Blockeditor)
 - `npm run build` erzeugt `build/`. **Nie** Dateien in `build/` bearbeiten.
 - `webpack.config.js` enthält den `SourceHeaderPlugin`: Er stellt jeder erzeugten
   `.js`/`.css`-Datei **nach** der Minifizierung einen Kommentar voran, der die
@@ -482,7 +487,7 @@ Verbindlich für jeden Beitrag:
 | Berechtigung | Jede schreibende Aktion prüft `Plugin::currentUserCan()`. |
 | Nonce | Jedes Formular `wp_nonce_field()`, jede Aktion `check_admin_referer()`, jedes AJAX `check_ajax_referer()`. |
 | Anzeigeparameter | Nach dem Speichern wird über `Notices::redirect()` umgeleitet. Diese Methode hängt an jede Adresse den Nonce `fs_tm_notice_nonce` (Aktion `fs_tm_notice`). Erst nach erfolgreicher Prüfung werten `Notices::render()`, `AdminPage::renderHubPage()` (`opened`) und `SettingsPage::render()` (`section`) die Parameter aus. Ohne gültigen Nonce zeigt die Seite ihren Normalzustand — untergeschobene Meldungen oder aufgeklappte Karten sind damit ausgeschlossen. Add-ons, die auf eine Core-Seite umleiten, ergänzen den Nonce über `Notices::withNonce()`. |
-| Eingaben | `sanitize_text_field`, `sanitize_key`, `intval`, `wp_unslash`. Niemals `$_POST` direkt weiterreichen. Bei Feldern, die Felder (Arrays) liefern, `map_deep(wp_unslash($_POST[…]), 'wp_strip_all_tags')` verwenden — `sanitize_text_field()` liefert bei Arrays einen leeren String. |
+| Eingaben | `sanitize_text_field`, `sanitize_key`, `intval`, `wp_unslash`. Niemals `$_POST` direkt weiterreichen. Bei Array-Feldern nur `wp_unslash()` auf dem Array und je Skalar `map_deep(wp_unslash($_POST[…]), 'sanitize_text_field')` bzw. Bereinigung in `TeamRepository` — niemals `sanitize_text_field()` direkt auf ein Array anwenden. |
 | Ausgaben | `esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`. Kein ungeprüftes `echo`. |
 | Rückgabewerte von Callbacks | Die `render_callback`s der Blöcke geben ihr Markup erst nach `wp_kses()` gegen `BlockRegistrar::allowedCardHtml()` zurück. Die Liste erweitert `wp_kses_allowed_html( 'post' )` um `template`, `select`, `option`, `optgroup` und `input` (inkl. `data-*`), weil `wp_kses_post()` diese Elemente entfernen würde. Erweiterbar über `fs_tm_allowed_card_html`. |
 | UUIDs | `TeamRepository::isValidUuid()` prüft das Format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. |

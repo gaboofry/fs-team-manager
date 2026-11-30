@@ -11,7 +11,7 @@ Grundlage für das Plugin auf WordPress.org.
 ## 1. Lizenz
 
 Das Plugin steht unter **GPL-2.0-or-later** — für WordPress.org verpflichtend.
-Die Plugin-Kopfzeile in `fs-team-manager.php` und der `readme.txt` tragen:
+Die Plugin-Kopfzeile in `fabriel-team-manager.php` und der `readme.txt` tragen:
 
 ```
  * License:           GPL-2.0-or-later
