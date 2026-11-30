@@ -175,6 +175,10 @@ class AdminPage {
     }
 
     public static function renderHubPage() {
+        if (!Plugin::currentUserCan()) {
+            wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
+        }
+
         $teams       = TeamRepository::getSavedTeams();
         $pages_data  = TeamRepository::getPagesTree();
         $today       = current_time('Y-m-d');
@@ -453,11 +457,12 @@ echo wp_kses(
                             </div>
                         <?php else: ?>
                             <?php foreach ($periods as $p_idx => $p): 
-                                $p_from = $p['valid_from'] ?? '';
-                                $p_to   = $p['valid_to'] ?? '';
-                                $is_act = TeamRepository::isPeriodActive($p, $today);
-                                $is_past = (!empty($p_to) && $p_to < $today && !$is_act);
-                                $is_future = (!empty($p_from) && $p_from > $today && !$is_act);
+                                $p_from    = $p['valid_from'] ?? '';
+                                $p_to      = $p['valid_to'] ?? '';
+                                $p_status  = TeamRepository::periodStatus($p, $today);
+                                $is_act    = ($p_status === 'active');
+                                $is_past   = ($p_status === 'past');
+                                $is_future = ($p_status === 'future');
                                 $p_matches = $p['id_matches'] ?? '';
                                 $p_table   = $p['id_table'] ?? '';
                                 $p_is_club = !empty($p['is_club_matches']);

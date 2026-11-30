@@ -159,13 +159,24 @@ class Scheme {
         }
         foreach ($extra as $property => $value) {
             $property = self::sanitizeProperty($property);
-            $value    = trim((string) $value);
+            $value    = self::sanitizeCssValue($value);
             if ($property === '' || $value === '') continue;
             $declarations[] = $property . ':' . $value;
         }
 
         if (empty($declarations)) return '';
         return ' style="' . esc_attr(implode(';', $declarations) . ';') . '"';
+    }
+
+    /**
+     * Bereinigt Custom-Property-Werte defensiv gegen CSS-Injection.
+     */
+    public static function sanitizeCssValue($value) {
+        $value = trim((string) $value);
+        if ($value === '') return '';
+        if (preg_match('/[;{}\r\n]/', $value)) return '';
+        if (preg_match('/(?:url|expression)\s*\(/i', $value)) return '';
+        return $value;
     }
 
     /**

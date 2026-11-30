@@ -545,10 +545,26 @@ import { __, sprintf } from '@wordpress/i18n';
                     $(this).find('.fs-tm-team-body').slideUp(180);
                 });
 
+                function resetSectionsToDefault($targetBody) {
+                    $targetBody.find('.fs-tm-section-box').each(function() {
+                        var $section = $(this);
+                        if ($section.data('fs-tm-section') === 'core-basics') {
+                            $section.removeClass('is-collapsed').addClass('is-expanded');
+                            $section.find('.fs-tm-section-body').show();
+                        } else {
+                            $section.removeClass('is-expanded').addClass('is-collapsed');
+                            $section.find('.fs-tm-section-body').hide();
+                        }
+                    });
+                }
+
                 var isLoaded = $body.attr('data-loaded') === '1';
                 if (!isLoaded) {
                     $card.removeClass('is-collapsed').addClass('is-expanded');
-                    $body.html('<div class="fs-tm-loading-spinner"><span class="spinner is-active"></span> ' + __('Teamdaten werden geladen …', 'fabriel-team-manager') + '</div>').slideDown(180);
+                    var $spinner = $('<div class="fs-tm-loading-spinner"></div>')
+                        .append('<span class="spinner is-active"></span> ')
+                        .append(document.createTextNode(__('Teamdaten werden geladen …', 'fabriel-team-manager')));
+                    $body.empty().append($spinner).slideDown(180);
 
                     $.post(fsTmAdminData.ajaxUrl, {
                         action: 'fs_tm_get_team_form',
@@ -559,7 +575,8 @@ import { __, sprintf } from '@wordpress/i18n';
                             $body.html(res.data.html).attr('data-loaded', '1');
                             var $form = $body.find('.fs-tm-team-form');
                             snapshotFormInitialValues($form);
-                            
+                            resetSectionsToDefault($body);
+
                             // Issue 4: Filter auf neu geladene Sektionen anwenden
                             $(document).trigger('fs-tm-team-form-loaded', [$body]);
                         } else {
@@ -570,20 +587,9 @@ import { __, sprintf } from '@wordpress/i18n';
                     });
                 } else {
                     $card.removeClass('is-collapsed').addClass('is-expanded');
+                    resetSectionsToDefault($body);
                     $body.slideDown(180);
                 }
-
-                // Issue 3: Nach dem Öffnen nur "Stammdaten & Zuordnung" aufklappen, Rest geschlossen halten
-                $body.find('.fs-tm-section-box').each(function() {
-                    var $section = $(this);
-                    if ($section.data('fs-tm-section') === 'core-basics') {
-                        $section.removeClass('is-collapsed').addClass('is-expanded');
-                        $section.find('.fs-tm-section-body').show();
-                    } else {
-                        $section.removeClass('is-expanded').addClass('is-collapsed');
-                        $section.find('.fs-tm-section-body').hide();
-                    }
-                });
             }
         });
 

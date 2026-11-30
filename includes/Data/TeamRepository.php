@@ -21,6 +21,7 @@ class TeamRepository {
         add_action('save_post_page', array(__CLASS__, 'clearPagesCache'));
         add_action('deleted_post', array(__CLASS__, 'clearPagesCache'));
         add_action('trash_post', array(__CLASS__, 'clearPagesCache'));
+        add_action('untrash_post', array(__CLASS__, 'clearPagesCache'));
         add_action('save_post_' . self::POST_TYPE, array(__CLASS__, 'flushCache'));
     }
 
@@ -479,6 +480,22 @@ class TeamRepository {
         $match_from = empty($from) || ($target_date >= $from);
         $match_to   = empty($to) || ($target_date <= $to);
         return ($match_from && $match_to);
+    }
+
+    /**
+     * Liefert den Status eines Zeitraums bezogen auf einen Stichtag.
+     *
+     * @return string 'active'|'past'|'future'|'unknown'
+     */
+    public static function periodStatus($period, $target_date = null) {
+        if ($target_date === null) $target_date = current_time('Y-m-d');
+        if (self::isPeriodActive($period, $target_date)) return 'active';
+
+        $from = !empty($period['valid_from']) ? trim($period['valid_from']) : '';
+        $to   = !empty($period['valid_to']) ? trim($period['valid_to']) : '';
+        if ($to !== '' && $to < $target_date) return 'past';
+        if ($from !== '' && $from > $target_date) return 'future';
+        return 'unknown';
     }
 
     public static function getMergedPeriodsForView($team, $view = 'matches') {
