@@ -64,6 +64,25 @@ class Notices {
             }
         }
 
+        if (isset($_GET['duplicate_page'])) {
+            $dup_key   = 'fs_tm_dup_page_warning_' . get_current_user_id();
+            $dup_teams = get_transient($dup_key);
+            if ($dup_teams !== false) {
+                delete_transient($dup_key);
+            }
+            if (is_array($dup_teams) && !empty($dup_teams)) {
+                $dup_list = implode(', ', array_map('wp_strip_all_tags', $dup_teams));
+                $dup_msg  = sprintf(
+                    /* translators: %s: comma-separated list of team names */
+                    __('Hinweis: Die zugeordnete Seite wird bereits von einer anderen Mannschaft verwendet (%s). Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft.', 'fabriel-team-manager'),
+                    $dup_list
+                );
+            } else {
+                $dup_msg = __('Hinweis: Die zugeordnete Seite wird bereits von einer anderen Mannschaft verwendet. Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft.', 'fabriel-team-manager');
+            }
+            Layout::notice('warning', $dup_msg);
+        }
+
         if (isset($_GET['imported'])) {
             $mode = isset($_GET['mode']) ? sanitize_key(wp_unslash($_GET['mode'])) : 'replace';
             $text = ($mode === 'merge')

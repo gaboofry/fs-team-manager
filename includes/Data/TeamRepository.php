@@ -214,6 +214,27 @@ class TeamRepository {
         return $team ? (int) $team['post_id'] : 0;
     }
 
+    /**
+     * Findet alle Mannschaften, denen dieselbe WordPress-Seite zugeordnet ist.
+     *
+     * @param int    $page_id      Post-ID der Seite.
+     * @param string $exclude_slug Optionales Kürzel der aktuell bearbeiteten Mannschaft.
+     * @return array<string,string> Zuordnung Slug => Mannschaftsname.
+     */
+    public static function findTeamsByPageId($page_id, $exclude_slug = '') {
+        $page_id = intval($page_id);
+        if ($page_id <= 0) return array();
+
+        $matches = array();
+        foreach (self::getSavedTeams() as $t_slug => $t_data) {
+            if ($exclude_slug !== '' && $t_slug === $exclude_slug) continue;
+            if (intval($t_data['page_id'] ?? 0) === $page_id) {
+                $matches[$t_slug] = $t_data['name'];
+            }
+        }
+        return $matches;
+    }
+
     private static function nextMenuOrder() {
         $max = 0;
         foreach (self::getSavedTeams() as $team) {

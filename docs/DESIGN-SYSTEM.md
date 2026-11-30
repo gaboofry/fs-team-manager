@@ -61,6 +61,7 @@ Modifier).
 | `fs-tm-input-error` | Feld mit ungültigem UUID-Format. |
 | `fs-tm-form-grid` | Formularraster der Sektionen. |
 | `fs-tm-field-group` | Label + Feld + Hilfe. |
+| `fs-tm-field-warning` | Nicht-blockierender Warnhinweis direkt unter einem Formularfeld (z. B. doppelte Seitenzuordnung). |
 | `fs-tm-input` / `fs-tm-select` / `fs-tm-textarea` | Formularfelder. |
 | `fs-tm-checkbox-pill` | Checkbox/Radio als Pille. |
 | `fs-tm-help-tip` | Fragezeichen mit Tooltip (`data-tip`). |

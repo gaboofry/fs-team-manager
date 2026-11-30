@@ -20,6 +20,15 @@ import { __, sprintf } from '@wordpress/i18n';
     var isSubmitting = false;
     var lastSubmitter = null;
 
+    function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     /* ------------------------------------------------------------------
      * Schwebende Meldungen
      * ---------------------------------------------------------------- */
@@ -183,14 +192,17 @@ import { __, sprintf } from '@wordpress/i18n';
                 });
         },
 
-        submit: function(form) {
+        submit: function(form, submitter) {
             if (nav.busy) return;
             nav.busy = true;
             $('#fs-tm-view').addClass('is-loading');
 
             var data = new FormData(form);
-            if (lastSubmitter && lastSubmitter.form === form && lastSubmitter.name) {
-                data.append(lastSubmitter.name, lastSubmitter.value || '');
+            var activeSubmitter = submitter
+                || (lastSubmitter && lastSubmitter.form === form ? lastSubmitter : null)
+                || form.querySelector('input[type="submit"][name], button[type="submit"][name]');
+            if (activeSubmitter && activeSubmitter.name) {
+                data.append(activeSubmitter.name, activeSubmitter.value || '');
             }
 
             fetch(form.action || window.location.href, {
@@ -678,6 +690,44 @@ import { __, sprintf } from '@wordpress/i18n';
             validateSingleIdInput($(this));
         });
 
+        // Live-Hinweis bei doppelter Seitenzuordnung
+        $(document).on('change', '#new_team_page, select[name="team[page_id]"]', function() {
+            var $select = $(this);
+            var pageId = parseInt($select.val(), 10) || 0;
+            var $card = $select.closest('.fs-tm-team-card');
+            var currentSlug = $card.length ? String($card.data('slug') || '') : '';
+            var $warning = $select.closest('.fs-tm-field-group').find('[data-fs-tm-page-warning]');
+
+            if (pageId <= 0) {
+                $warning.text('').prop('hidden', true);
+                return;
+            }
+
+            var conflicts = [];
+            $('#fs-tm-team-sortable .fs-tm-team-card').each(function() {
+                var $other = $(this);
+                var otherSlug = String($other.data('slug') || '');
+                if (currentSlug && otherSlug === currentSlug) return;
+                var otherPageId = parseInt($other.attr('data-page-id'), 10) || 0;
+                if (otherPageId === pageId) {
+                    var otherName = String($other.find('.fs-tm-team-title-text').text() || '').trim() || otherSlug;
+                    conflicts.push(otherName);
+                }
+            });
+
+            if (conflicts.length > 0) {
+                var msg = sprintf(
+                    /* translators: %s: comma-separated list of team names */
+                    __('Hinweis: Diese Seite ist bereits folgender Mannschaft zugeordnet: %s. Bei automatischer Erkennung gewinnt die zuerst aufgeführte Mannschaft.', 'fabriel-team-manager'),
+                    conflicts.join(', ')
+                );
+                $warning.text(msg).prop('hidden', false);
+                showToast(msg, 'warning');
+            } else {
+                $warning.text('').prop('hidden', true);
+            }
+        });
+
         // 8. Formular Absenden
         $(document).on('submit', '.fs-tm-team-form', function(e) {
             var $form = $(this);
@@ -720,23 +770,24 @@ import { __, sprintf } from '@wordpress/i18n';
             e.preventDefault();
             var $button = $(this);
             var $form = $button.closest('.fs-tm-team-form');
-            var $section = $form.closest('.fs-tm-section-box');
-            
+            var $section = $button.closest('.fs-tm-section-box');
+
             // Sektion aufklappen wenn sie zugeklappt ist
             if ($section.hasClass('is-collapsed')) {
                 $section.removeClass('is-collapsed').addClass('is-expanded');
+                $section.find('.fs-tm-section-body').slideDown(180);
             }
-            
+
             var $container = $form.find('.fs-tm-periods-container');
             $container.find('.fs-tm-no-periods-msg').hide();
             var idx = new Date().getTime();
-            
+
             // Heute-Datum für "Gültig ab" berechnen (YYYY-MM-DD)
             var today = new Date();
             var todayStr = today.getFullYear() + '-' +
                 String(today.getMonth() + 1).padStart(2, '0') + '-' +
                 String(today.getDate()).padStart(2, '0');
-            
+
             var t = {
                 toggleHint: __('Klicken zum Auf-/Zuklappen', 'fabriel-team-manager'),
                 newPeriod: __('Neuer Zeitraum', 'fabriel-team-manager'),
@@ -751,46 +802,46 @@ import { __, sprintf } from '@wordpress/i18n';
                 toField: __('Gültig bis (optional):', 'fabriel-team-manager'),
                 toTip: __('Enddatum.', 'fabriel-team-manager'),
                 matchesField: __('Spielplan-ID der Mannschaft:', 'fabriel-team-manager'),
-                matchesTip: __('UUID aus dem Einbettungscode von fussball.de (data-type „team-matches").', 'fabriel-team-manager'),
+                matchesTip: __('UUID aus dem Einbettungscode von fussball.de (data-type „team-matches“).', 'fabriel-team-manager'),
                 tableField: __('Tabellen-ID:', 'fabriel-team-manager'),
-                tableTip: __('UUID aus dem Einbettungscode von fussball.de (data-type „table").', 'fabriel-team-manager'),
+                tableTip: __('UUID aus dem Einbettungscode von fussball.de (data-type „table“).', 'fabriel-team-manager'),
                 testBtn: __('Testen', 'fabriel-team-manager'),
                 testTip: __('Widget live testen / Vorschau', 'fabriel-team-manager'),
                 clubToggle: __('Club-Matches', 'fabriel-team-manager'),
-                clubTip: __('Schaltet den Widget-Typ von „team-matches" auf „club-matches" um.', 'fabriel-team-manager'),
+                clubTip: __('Schaltet den Widget-Typ von „team-matches“ auf „club-matches“ um.', 'fabriel-team-manager'),
                 idPlaceholder: __('z. B. 01234567-89ab-cdef-0123-456789abcdef', 'fabriel-team-manager')
             };
 
             var periodHtml = `
 <div class="fs-tm-period-card is-new-period is-expanded">
-  <div class="fs-tm-period-card-header" title="${t.toggleHint}">
+  <div class="fs-tm-period-card-header" title="${escapeHtml(t.toggleHint)}">
     <div class="fs-tm-period-card-header-left">
       <span class="dashicons dashicons-arrow-down-alt2 fs-tm-accordion-arrow"></span>
       <span class="fs-tm-period-icon">✨</span>
-      <strong class="fs-tm-period-title-text">${t.newPeriod}</strong>
-      <span class="fs-tm-new-badge">🟡 ${t.newBadge}</span>
+      <strong class="fs-tm-period-title-text">${escapeHtml(t.newPeriod)}</strong>
+      <span class="fs-tm-new-badge">🟡 ${escapeHtml(t.newBadge)}</span>
     </div>
     <div class="fs-tm-period-card-badges">
-      <button type="button" class="button-link-delete fs-tm-delete-period" title="${t.deletePeriod}">
-        <span class="dashicons dashicons-trash"></span> ${t.deleteLabel}
+      <button type="button" class="button-link-delete fs-tm-delete-period" title="${escapeHtml(t.deletePeriod)}">
+        <span class="dashicons dashicons-trash"></span> ${escapeHtml(t.deleteLabel)}
       </button>
     </div>
   </div>
   <div class="fs-tm-period-card-body">
     <div class="fs-tm-field-group fs-tm-label-row">
-      <label>${t.labelField} <span class="fs-tm-help-tip" data-tip="${t.labelTip}">?</span></label>
-      <input type="text" name="team[periods][${idx}][label]" placeholder="${t.labelPlaceholder}" class="fs-tm-input period-label-input fs-tm-input-dirty" required>
+      <label>${escapeHtml(t.labelField)} <span class="fs-tm-help-tip" data-tip="${escapeHtml(t.labelTip)}">?</span></label>
+      <input type="text" name="team[periods][${idx}][label]" placeholder="${escapeHtml(t.labelPlaceholder)}" class="fs-tm-input period-label-input fs-tm-input-dirty" required>
     </div>
     <div class="fs-tm-period-dates-row">
       <div class="fs-tm-field-group">
-        <label>${t.fromField} <span class="fs-tm-help-tip" data-tip="${t.fromTip}">?</span></label>
+        <label>${escapeHtml(t.fromField)} <span class="fs-tm-help-tip" data-tip="${escapeHtml(t.fromTip)}">?</span></label>
         <div class="fs-tm-date-input-wrap">
           <input type="date" name="team[periods][${idx}][valid_from]" value="${todayStr}" class="fs-tm-input period-from-input fs-tm-input-dirty" required>
         </div>
       </div>
       <div class="fs-tm-date-separator">→</div>
       <div class="fs-tm-field-group">
-        <label>${t.toField} <span class="fs-tm-help-tip" data-tip="${t.toTip}">?</span></label>
+        <label>${escapeHtml(t.toField)} <span class="fs-tm-help-tip" data-tip="${escapeHtml(t.toTip)}">?</span></label>
         <div class="fs-tm-date-input-wrap">
           <input type="date" name="team[periods][${idx}][valid_to]" class="fs-tm-input period-to-input fs-tm-input-dirty">
         </div>
@@ -799,25 +850,25 @@ import { __, sprintf } from '@wordpress/i18n';
     <div class="fs-tm-period-ids-row">
       <div class="fs-tm-field-group">
         <label class="fs-tm-matches-label">
-          📅 <span class="fs-tm-matches-label-text">${t.matchesField}</span>
-          <span class="fs-tm-help-tip" data-tip="${t.matchesTip}">?</span>
+          📅 <span class="fs-tm-matches-label-text">${escapeHtml(t.matchesField)}</span>
+          <span class="fs-tm-help-tip" data-tip="${escapeHtml(t.matchesTip)}">?</span>
         </label>
         <div class="fs-tm-uuid-input-wrap">
-          <input type="text" name="team[periods][${idx}][id_matches]" class="fs-tm-input code-font fs-tm-input-dirty" placeholder="${t.idPlaceholder}">
-          <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="matches" title="${t.testTip}">
-            <span class="dashicons dashicons-visibility"></span> <span>${t.testBtn}</span>
+          <input type="text" name="team[periods][${idx}][id_matches]" class="fs-tm-input code-font fs-tm-input-dirty" placeholder="${escapeHtml(t.idPlaceholder)}">
+          <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="matches" title="${escapeHtml(t.testTip)}">
+            <span class="dashicons dashicons-visibility"></span> <span>${escapeHtml(t.testBtn)}</span>
           </button>
         </div>
       </div>
       <div class="fs-tm-field-group">
         <label>
-          🏆 ${t.tableField}
-          <span class="fs-tm-help-tip" data-tip="${t.tableTip}">?</span>
+          🏆 ${escapeHtml(t.tableField)}
+          <span class="fs-tm-help-tip" data-tip="${escapeHtml(t.tableTip)}">?</span>
         </label>
         <div class="fs-tm-uuid-input-wrap">
-          <input type="text" name="team[periods][${idx}][id_table]" class="fs-tm-input code-font fs-tm-input-dirty" placeholder="${t.idPlaceholder}">
-          <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="table" title="${t.testTip}">
-            <span class="dashicons dashicons-visibility"></span> <span>${t.testBtn}</span>
+          <input type="text" name="team[periods][${idx}][id_table]" class="fs-tm-input code-font fs-tm-input-dirty" placeholder="${escapeHtml(t.idPlaceholder)}">
+          <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="table" title="${escapeHtml(t.testTip)}">
+            <span class="dashicons dashicons-visibility"></span> <span>${escapeHtml(t.testBtn)}</span>
           </button>
         </div>
       </div>
@@ -825,8 +876,8 @@ import { __, sprintf } from '@wordpress/i18n';
     <div class="fs-tm-period-footer-row">
       <label class="fs-tm-checkbox-pill">
         <input type="checkbox" name="team[periods][${idx}][is_club_matches]" value="1" class="fs-tm-club-matches-toggle">
-        <span>${t.clubToggle}</span>
-        <span class="fs-tm-help-tip" data-tip="${t.clubTip}">?</span>
+        <span>${escapeHtml(t.clubToggle)}</span>
+        <span class="fs-tm-help-tip" data-tip="${escapeHtml(t.clubTip)}">?</span>
       </label>
     </div>
   </div>
@@ -1001,7 +1052,7 @@ import { __, sprintf } from '@wordpress/i18n';
 
             e.preventDefault();
             isSubmitting = true;
-            nav.submit(this);
+            nav.submit(this, e.originalEvent ? e.originalEvent.submitter : null);
         });
 
         window.addEventListener('popstate', function(event) {

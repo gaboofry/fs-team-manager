@@ -603,6 +603,21 @@
     }
 }
 
+.fs-tm-field-warning {
+    margin: 6px 0 0 0;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
 .fs-tm-input,
 .fs-tm-select {
     width: 100% !important;
