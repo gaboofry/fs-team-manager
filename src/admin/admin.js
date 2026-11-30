@@ -276,6 +276,8 @@ import { __, sprintf } from '@wordpress/i18n';
             if (typeof initVal !== 'undefined') {
                 if ($el.is('input[type="checkbox"]')) {
                     $el.prop('checked', initVal === '1').trigger('change');
+                } else if ($el.is('select')) {
+                    $el.val(initVal).trigger('change');
                 } else {
                     $el.val(initVal).trigger('input');
                 }

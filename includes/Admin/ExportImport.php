@@ -2,6 +2,7 @@
 namespace FabrielSoftware\TeamManager\Admin;
 
 use FabrielSoftware\TeamManager\Data\TeamRepository;
+use FabrielSoftware\TeamManager\Plugin;
 
 if (!defined('ABSPATH')) exit;
 
@@ -10,6 +11,9 @@ class ExportImport {
     const MAX_UPLOAD_BYTES = 2097152;
 
     public static function handleExport() {
+        if (!Plugin::currentUserCan()) {
+            wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
+        }
         if (!check_admin_referer('fs_tm_export_teams_action', 'fs_tm_export_teams_nonce')) {
             wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
         }
@@ -36,6 +40,9 @@ class ExportImport {
      * Stellt den Stand vor dem letzten Import einmalig wieder her.
      */
     public static function handleRestore() {
+        if (!Plugin::currentUserCan()) {
+            wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
+        }
         if (!check_admin_referer('fs_tm_restore_backup_action', 'fs_tm_restore_nonce')) {
             wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
         }
@@ -230,6 +237,9 @@ class ExportImport {
     }
 
     public static function handleImport() {
+        if (!Plugin::currentUserCan()) {
+            wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
+        }
         if (!check_admin_referer('fs_tm_import_teams_action', 'fs_tm_import_teams_nonce')) {
             wp_die(esc_html__('Keine Berechtigung.', 'fabriel-team-manager'));
         }
