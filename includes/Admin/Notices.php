@@ -84,19 +84,33 @@ class Notices {
 
         if (isset($_GET['error'])) {
             $errors = array(
-                'slug_exists'       => __('Eine Mannschaft mit diesem Kürzel existiert bereits.', 'fabriel-team-manager'),
-                'invalid_json'      => __('Ungültige JSON-Datei oder Datei zu groß.', 'fabriel-team-manager'),
-                'import_failed'     => __('Die Sicherung konnte nicht eingespielt werden. Möglicherweise stammt sie aus einer neueren Version.', 'fabriel-team-manager'),
-                'empty_name'        => __('Bitte einen Namen für die Mannschaft eingeben.', 'fabriel-team-manager'),
-                'no_restore_point'  => __('Es ist kein Wiederherstellungspunkt mehr vorhanden.', 'fabriel-team-manager'),
-                'validation_failed' => __('Speichern abgebrochen. Bitte die rot markierten Felder korrigieren; die Eingaben wurden beibehalten.', 'fabriel-team-manager'),
+                'slug_exists'              => __('Eine Mannschaft mit diesem Kürzel existiert bereits.', 'fabriel-team-manager'),
+                'invalid_json'             => __('Ungültige JSON-Datei oder Datei zu groß.', 'fabriel-team-manager'),
+                'import_failed'            => __('Die Sicherung konnte nicht eingespielt werden. Möglicherweise stammt sie aus einer neueren Version.', 'fabriel-team-manager'),
+                'import_validation_failed' => __('Import abgebrochen: Die Datei enthält ungültige Angaben.', 'fabriel-team-manager'),
+                'empty_name'               => __('Bitte einen Namen für die Mannschaft eingeben.', 'fabriel-team-manager'),
+                'no_restore_point'         => __('Es ist kein Wiederherstellungspunkt mehr vorhanden.', 'fabriel-team-manager'),
+                'validation_failed'        => __('Speichern abgebrochen. Bitte die rot markierten Felder korrigieren; die Eingaben wurden beibehalten.', 'fabriel-team-manager'),
             );
 
             $code = sanitize_key(wp_unslash($_GET['error']));
             if (isset($errors[$code])) {
-                Layout::notice('error', $errors[$code]);
+                $details_html = '';
+                if ($code === 'import_validation_failed') {
+                    $transient_key = 'fs_tm_import_errors_' . get_current_user_id();
+                    $import_errors = get_transient($transient_key);
+                    if (is_array($import_errors) && !empty($import_errors)) {
+                        delete_transient($transient_key);
+                        $items = '';
+                        foreach ($import_errors as $err) {
+                            $items .= '<li>' . esc_html(wp_strip_all_tags((string) $err)) . '</li>';
+                        }
+                        $details_html = '<ul>' . $items . '</ul>';
+                    }
                 }
+                Layout::notice('error', $errors[$code], $details_html);
             }
+        }
 
         do_action('fs_tm_admin_notices');
     }

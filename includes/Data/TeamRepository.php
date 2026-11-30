@@ -395,6 +395,10 @@ class TeamRepository {
                     /* translators: 1: period label, 2: entered value */
                     $errors[] = sprintf(__('Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_table);
                 }
+                if ($p_from !== '' && $p_to !== '' && $p_to < $p_from) {
+                    /* translators: 1: period label, 2: end date, 3: start date */
+                    $errors[] = sprintf(__('Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s).', 'fabriel-team-manager'), $p_label, $p_to, $p_from);
+                }
 
                 if (!empty($p_from) || !empty($p_matches) || !empty($p_table)) {
                     $clean_period = array(

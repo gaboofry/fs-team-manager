@@ -62,15 +62,14 @@ class ExportImport {
         if (empty($_FILES['fs_tm_import_teams_file']['tmp_name'])) return null;
 
         // Jeder Einzelwert wird auf Existenz geprüft, aus dem Upload-Array extrahiert
-        // und mit dem passenden Sanitizer behandelt. `tmp_name` ist ein von PHP selbst
-        // erzeugter Pfad und dient hier ausschließlich als Nachschlagewert für
-        // `is_uploaded_file()`; sollte die Sanitisierung ihn verändern, schlägt diese
-        // Prüfung fehl und der Import bricht ab.
+        // und mit dem passenden Sanitizer behandelt. `tmp_name` wird von WordPress
+        // (`wp_magic_quotes()`) nicht geslasht; `wp_unslash()` würde unter Windows
+        // Backslashes entfernen und `is_uploaded_file()` dadurch zum Scheitern bringen.
         if (!isset($_FILES['fs_tm_import_teams_file']['name'], $_FILES['fs_tm_import_teams_file']['size'], $_FILES['fs_tm_import_teams_file']['error'])) {
             return null;
         }
 
-        $tmp_name   = sanitize_text_field(wp_unslash($_FILES['fs_tm_import_teams_file']['tmp_name']));
+        $tmp_name   = sanitize_text_field($_FILES['fs_tm_import_teams_file']['tmp_name']);
         $file_name  = sanitize_file_name(wp_unslash($_FILES['fs_tm_import_teams_file']['name']));
         $file_size  = absint(wp_unslash($_FILES['fs_tm_import_teams_file']['size']));
         $file_error = absint(wp_unslash($_FILES['fs_tm_import_teams_file']['error']));
@@ -178,64 +177,55 @@ class ExportImport {
     private static function validateTeamSchema($data) {
         if (!is_array($data)) return false;
 
-        // Mindestens ein Team muss vorhanden sein
         $team_count = 0;
 
         foreach ($data as $slug => $team_data) {
-            // Key muss ein nicht-leerer String sein (Slug)
-            if (!is_string($slug) || empty($slug)) continue;
+            if (!is_string($slug) || empty($slug) || !is_array($team_data)) {
+                return false;
+            }
 
-            // Team-Daten müssen ein Array sein
-            if (!is_array($team_data)) continue;
-
-            // Team MUSS einen 'name' Key haben
             if (!isset($team_data['name']) || !is_string($team_data['name']) || empty($team_data['name'])) {
-                continue;
+                return false;
             }
 
-            // 'page_id' muss eine Integer sein (optional, aber wenn vorhanden, dann Integer)
-            if (isset($team_data['page_id']) && !is_int($team_data['page_id'])) {
-                continue;
+            if (isset($team_data['page_id']) && !is_int($team_data['page_id']) && !(is_string($team_data['page_id']) && ctype_digit($team_data['page_id']))) {
+                return false;
             }
 
-            // 'periods' muss ein Array sein (optional)
-            if (!isset($team_data['periods'])) {
-                // Kein periods - trotzdem gültig, wenn name existiert
-                $team_count++;
-                continue;
+            if (isset($team_data['periods'])) {
+                if (!is_array($team_data['periods'])) {
+                    return false;
+                }
+
+                foreach ($team_data['periods'] as $period) {
+                    if (!is_array($period)) {
+                        return false;
+                    }
+
+                    if (isset($period['valid_from']) && $period['valid_from'] !== '') {
+                        if (!is_string($period['valid_from']) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $period['valid_from'])) {
+                            return false;
+                        }
+                    }
+
+                    if (isset($period['valid_to']) && $period['valid_to'] !== '') {
+                        if (!is_string($period['valid_to']) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $period['valid_to'])) {
+                            return false;
+                        }
+                    }
+
+                    if (isset($period['label']) && !is_string($period['label'])) return false;
+                    if (isset($period['id_matches']) && !is_string($period['id_matches'])) return false;
+                    if (isset($period['id_table']) && !is_string($period['id_table'])) return false;
+                    if (isset($period['is_club_matches']) && !is_int($period['is_club_matches']) && !is_bool($period['is_club_matches']) && !in_array($period['is_club_matches'], array('0', '1'), true)) {
+                        return false;
+                    }
+                }
             }
 
-            if (!is_array($team_data['periods'])) {
-                continue;
-            }
-
-            // Jedes Period validieren
-            $valid_periods = 0;
-            foreach ($team_data['periods'] as $period) {
-                if (!is_array($period)) continue;
-
-                // Period MUSS 'valid_from' haben
-                if (!isset($period['valid_from']) || !is_string($period['valid_from'])) continue;
-
-                // 'valid_from' muss ein gültiges Datum sein (YYYY-MM-DD)
-                if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $period['valid_from'])) continue;
-
-                // Weitere optional Felder prüfen
-                if (isset($period['valid_to']) && !is_string($period['valid_to'])) continue;
-                if (isset($period['id_matches']) && !is_string($period['id_matches'])) continue;
-                if (isset($period['id_table']) && !is_string($period['id_table'])) continue;
-                if (isset($period['is_club_matches']) && !is_int($period['is_club_matches'])) continue;
-
-                $valid_periods++;
-            }
-
-            // Team ist gültig wenn es mindestens ein gültiges Period hat ODER nur name ohne periods
-            if ($valid_periods > 0 || !isset($team_data['periods']) || empty($team_data['periods'])) {
-                $team_count++;
-            }
+            $team_count++;
         }
 
-        // Mindestens ein gültiges Team erforderlich
         return $team_count >= 1;
     }
 
@@ -286,14 +276,17 @@ class ExportImport {
             Notices::redirect(SettingsPage::SLUG, array('error' => 'invalid_json', 'section' => 'backup'));
         }
 
-        update_option(self::RESTORE_OPTION, TeamRepository::exportTeams(), 'no');
-
         $errors   = array();
         $imported = TeamRepository::sanitizeTeamsArray($data, $errors);
+        if (!empty($errors)) {
+            set_transient('fs_tm_import_errors_' . get_current_user_id(), $errors, 60);
+            Notices::redirect(SettingsPage::SLUG, array('error' => 'import_validation_failed', 'section' => 'backup'));
+        }
         if (empty($imported)) {
             Notices::redirect(SettingsPage::SLUG, array('error' => 'invalid_json', 'section' => 'backup'));
         }
 
+        update_option(self::RESTORE_OPTION, TeamRepository::exportTeams(), 'no');
         TeamRepository::importTeams($imported, $mode);
         TeamRepository::clearPagesCache();
 

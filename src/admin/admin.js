@@ -316,45 +316,57 @@ import { __, sprintf } from '@wordpress/i18n';
         $cards.removeClass('has-conflict');
         $cards.find('.fs-tm-conflict-badge').remove();
 
+        var hasConflict = false;
+        var firstErrorMsg = '';
+
         $cards.each(function() {
             var $card = $(this);
             var from = $card.find('.period-from-input').val();
             var to = $card.find('.period-to-input').val();
+            var label = $card.find('.period-label-input').val() || __('Unbenannter Zeitraum', 'fabriel-team-manager');
+
+            if (from && to && to < from) {
+                $card.addClass('has-conflict');
+                hasConflict = true;
+                if (!firstErrorMsg) {
+                    /* translators: 1: period label, 2: end date, 3: start date */
+                    firstErrorMsg = sprintf(__('Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s).', 'fabriel-team-manager'), label, to, from);
+                }
+            }
+
             if (from) {
                 periods.push({
                     $el: $card,
                     from: from,
                     to: to,
-                    label: $card.find('.period-label-input').val() || __('Unbenannter Zeitraum', 'fabriel-team-manager')
+                    label: label
                 });
             }
         });
 
-        if (periods.length <= 1) return true;
-        periods.sort(function(a, b) { return a.from.localeCompare(b.from); });
+        if (periods.length > 1) {
+            periods.sort(function(a, b) { return a.from.localeCompare(b.from); });
 
-        var hasConflict = false;
-        var firstErrorMsg = '';
-
-        for (var i = 0; i < periods.length - 1; i++) {
-            var curr = periods[i], next = periods[i + 1];
-            if (!curr.to) {
-                curr.$el.addClass('has-conflict');
-                next.$el.addClass('has-conflict');
-                hasConflict = true;
-                /* translators: 1: earlier period label, 2: following period label */
-                if (!firstErrorMsg) firstErrorMsg = sprintf(__('„%1$s“ hat kein Enddatum, obwohl danach „%2$s“ folgt.', 'fabriel-team-manager'), curr.label, next.label);
-            } else if (curr.to >= next.from) {
-                curr.$el.addClass('has-conflict');
-                next.$el.addClass('has-conflict');
-                hasConflict = true;
-                /* translators: 1: earlier period label, 2: its end date, 3: following period label, 4: its start date */
-                if (!firstErrorMsg) firstErrorMsg = sprintf(__('Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s).', 'fabriel-team-manager'), curr.label, curr.to, next.label, next.from);
+            for (var i = 0; i < periods.length - 1; i++) {
+                var curr = periods[i], next = periods[i + 1];
+                if (!curr.to) {
+                    curr.$el.addClass('has-conflict');
+                    next.$el.addClass('has-conflict');
+                    hasConflict = true;
+                    /* translators: 1: earlier period label, 2: following period label */
+                    if (!firstErrorMsg) firstErrorMsg = sprintf(__('„%1$s“ hat kein Enddatum, obwohl danach „%2$s“ folgt.', 'fabriel-team-manager'), curr.label, next.label);
+                } else if (curr.to >= next.from) {
+                    curr.$el.addClass('has-conflict');
+                    next.$el.addClass('has-conflict');
+                    hasConflict = true;
+                    /* translators: 1: earlier period label, 2: its end date, 3: following period label, 4: its start date */
+                    if (!firstErrorMsg) firstErrorMsg = sprintf(__('Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s).', 'fabriel-team-manager'), curr.label, curr.to, next.label, next.from);
+                }
             }
         }
 
         if (hasConflict) {
-            $cards.filter('.has-conflict').each(function() { 
+            $cards.filter('.has-conflict').each(function() {
                 if ($(this).find('.fs-tm-conflict-badge').length === 0) {
                     $(this).find('.fs-tm-period-card-badges').prepend($('<span class="fs-tm-conflict-badge"></span>').text('⚠️ ' + __('Zeitüberlappung', 'fabriel-team-manager')));
                 }
