@@ -41,7 +41,7 @@ fi
 # 3b. Uebersetzungsvorlage erzeugen (benoetigt WP-CLI)
 if command -v wp >/dev/null 2>&1; then
     echo -e "${YELLOW}[INFO] Erzeuge languages/fabriel-team-manager.pot...${NC}"
-    wp i18n make-pot . languages/fabriel-team-manager.pot --slug=fabriel-team-manager --domain=fabriel-team-manager --exclude=node_modules,vendor,src
+    wp i18n make-pot . languages/fabriel-team-manager.pot --slug=fabriel-team-manager --domain=fabriel-team-manager --exclude=node_modules,vendor,src,docs,dev_docs
     wp i18n make-json languages --no-purge --pretty-print
 else
     echo -e "${YELLOW}[WARN] WP-CLI nicht gefunden - languages/*.pot wird nicht aktualisiert.${NC}"

@@ -409,17 +409,19 @@ class TeamRepository {
                 $p_table   = !empty($p['id_table']) ? trim(sanitize_text_field($p['id_table'])) : '';
                 $p_club    = !empty($p['is_club_matches']) ? 1 : 0;
 
+                $team_prefix = $name !== '' ? $name . ': ' : '';
+
                 if (!empty($p_matches) && !self::isValidUuid($p_matches)) {
                     /* translators: 1: period label, 2: entered value */
-                    $errors[] = sprintf(__('Ungültige Spielplan-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_matches);
+                    $errors[] = $team_prefix . sprintf(__('Ungültige Spielplan-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_matches);
                 }
                 if (!empty($p_table) && !self::isValidUuid($p_table)) {
                     /* translators: 1: period label, 2: entered value */
-                    $errors[] = sprintf(__('Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_table);
+                    $errors[] = $team_prefix . sprintf(__('Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s).', 'fabriel-team-manager'), $p_label, $p_table);
                 }
                 if ($p_from !== '' && $p_to !== '' && $p_to < $p_from) {
                     /* translators: 1: period label, 2: end date, 3: start date */
-                    $errors[] = sprintf(__('Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s).', 'fabriel-team-manager'), $p_label, $p_to, $p_from);
+                    $errors[] = $team_prefix . sprintf(__('Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s).', 'fabriel-team-manager'), $p_label, $p_to, $p_from);
                 }
 
                 if (!empty($p_from) || !empty($p_matches) || !empty($p_table)) {
@@ -447,6 +449,7 @@ class TeamRepository {
         if (count($periods) <= 1) return;
         $sorted = $periods;
         usort($sorted, function($a, $b) { return strcmp($a['valid_from'], $b['valid_from']); });
+        $team_prefix = trim((string) $team_name) !== '' ? trim((string) $team_name) . ': ' : '';
 
         for ($i = 0; $i < count($sorted) - 1; $i++) {
             $curr = $sorted[$i];
@@ -454,10 +457,10 @@ class TeamRepository {
 
             if (empty($curr['valid_to'])) {
                 /* translators: 1: earlier period label, 2: following period label */
-                $errors[] = sprintf(__('Zeitraum „%1$s“ benötigt ein Enddatum, da danach „%2$s“ folgt.', 'fabriel-team-manager'), $curr['label'], $next['label']);
+                $errors[] = $team_prefix . sprintf(__('Zeitraum „%1$s“ benötigt ein Enddatum, da danach „%2$s“ folgt.', 'fabriel-team-manager'), $curr['label'], $next['label']);
             } elseif ($curr['valid_to'] >= $next['valid_from']) {
                 /* translators: 1: earlier period label, 2: its end date, 3: following period label, 4: its start date */
-                $errors[] = sprintf(__('Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s).', 'fabriel-team-manager'), $curr['label'], $curr['valid_to'], $next['label'], $next['valid_from']);
+                $errors[] = $team_prefix . sprintf(__('Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s).', 'fabriel-team-manager'), $curr['label'], $curr['valid_to'], $next['label'], $next['valid_from']);
             }
         }
     }

@@ -9,13 +9,31 @@
   "description": "Raster-Übersicht aller Ligatabellen der Mannschaften.",
   "textdomain": "fabriel-team-manager",
   "attributes": {
-    "columns": { "type": "string", "default": "2" },
-    "colorScheme": { "type": "string", "default": "" },
-    "backgroundColor": { "type": "string", "default": "" },
-    "textColor": { "type": "string", "default": "" },
-    "bodyBackgroundColor": { "type": "string", "default": "" }
+    "columns": {
+      "type": "string",
+      "default": "2"
+    },
+    "colorScheme": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": ""
+    },
+    "textColor": {
+      "type": "string",
+      "default": ""
+    },
+    "bodyBackgroundColor": {
+      "type": "string",
+      "default": ""
+    }
   },
-  "editorScript": ["fs-tm-design-js", "file:./index.js"],
+  "editorScript": [
+    "fs-tm-design-js",
+    "file:./index.js"
+  ],
   "style": "fs-tm-frontend-css",
   "viewScript": "fs-tm-frontend-js"
 }

@@ -327,7 +327,7 @@ import { __, sprintf } from '@wordpress/i18n';
     function validatePeriodContinuity($form, triggerToast) {
         var periods = [];
         var $cards = $form.find('.fs-tm-period-card');
-        $cards.removeClass('has-conflict');
+        $cards.removeClass('has-conflict has-invalid-range');
         $cards.find('.fs-tm-conflict-badge').remove();
 
         var hasConflict = false;
@@ -340,7 +340,7 @@ import { __, sprintf } from '@wordpress/i18n';
             var label = $card.find('.period-label-input').val() || __('Unbenannter Zeitraum', 'fabriel-team-manager');
 
             if (from && to && to < from) {
-                $card.addClass('has-conflict');
+                $card.addClass('has-conflict has-invalid-range');
                 hasConflict = true;
                 if (!firstErrorMsg) {
                     /* translators: 1: period label, 2: end date, 3: start date */
@@ -382,7 +382,10 @@ import { __, sprintf } from '@wordpress/i18n';
         if (hasConflict) {
             $cards.filter('.has-conflict').each(function() {
                 if ($(this).find('.fs-tm-conflict-badge').length === 0) {
-                    $(this).find('.fs-tm-period-card-badges').prepend($('<span class="fs-tm-conflict-badge"></span>').text('⚠️ ' + __('Zeitüberlappung', 'fabriel-team-manager')));
+                    var badgeText = $(this).hasClass('has-invalid-range')
+                        ? __('Ungültiger Zeitraum', 'fabriel-team-manager')
+                        : __('Zeitüberlappung', 'fabriel-team-manager');
+                    $(this).find('.fs-tm-period-card-badges').prepend($('<span class="fs-tm-conflict-badge"></span>').text('⚠️ ' + badgeText));
                 }
             });
             if (triggerToast) showToast(firstErrorMsg, 'error');

@@ -34,7 +34,7 @@ if (-not (Test-Path 'build')) {
 # 3b. Uebersetzungsvorlage erzeugen (benoetigt WP-CLI)
 if (Get-Command wp -ErrorAction SilentlyContinue) {
     Write-Host '[INFO] Erzeuge languages/fabriel-team-manager.pot...' -ForegroundColor Yellow
-    wp i18n make-pot . languages/fabriel-team-manager.pot --slug=fabriel-team-manager --domain=fabriel-team-manager --exclude=node_modules,vendor,src
+    wp i18n make-pot . languages/fabriel-team-manager.pot --slug=fabriel-team-manager --domain=fabriel-team-manager --exclude=node_modules,vendor,src,docs,dev_docs
     wp i18n make-json languages --no-purge --pretty-print
 } else {
     Write-Host '[WARN] WP-CLI nicht gefunden - languages/*.pot wird nicht aktualisiert.' -ForegroundColor Yellow

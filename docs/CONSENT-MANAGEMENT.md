@@ -1,4 +1,4 @@
-# Anbindung an ein Consent-Management (CORE-Plugin `fs-team-manager`)
+# Anbindung an ein Consent-Management (CORE-Plugin `fabriel-team-manager`)
 
 Spielpläne und Tabellen stammen vom externen Dienst **fussball.de**. Beim Laden
 werden Daten der Besucher – unter anderem die IP-Adresse – an den Anbieter

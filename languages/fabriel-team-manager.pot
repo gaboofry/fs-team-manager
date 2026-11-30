@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T14:20:20+00:00\n"
+"POT-Creation-Date: 2026-11-30T14:59:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: FabrielPOTGenerator 1.0\n"
 "X-Domain: fabriel-team-manager\n"
@@ -55,9 +55,12 @@ msgstr ""
 #: includes/Admin/AdminPage.php:68
 #: includes/Admin/AdminPage.php:78
 #: includes/Admin/AdminPage.php:186
-#: includes/Admin/ExportImport.php:14
-#: includes/Admin/ExportImport.php:40
-#: includes/Admin/ExportImport.php:234
+#: includes/Admin/ExportImport.php:15
+#: includes/Admin/ExportImport.php:18
+#: includes/Admin/ExportImport.php:44
+#: includes/Admin/ExportImport.php:47
+#: includes/Admin/ExportImport.php:241
+#: includes/Admin/ExportImport.php:244
 #: includes/Admin/SettingsPage.php:34
 msgid "Keine Berechtigung."
 msgstr ""
@@ -1335,44 +1338,44 @@ msgid "Ungültiges Kürzel."
 msgstr ""
 
 #. translators: 1: period label, 2: entered value
-#: includes/Data/TeamRepository.php:414
+#: includes/Data/TeamRepository.php:416
 #: build/admin.js:1
 #, php-format, js-format
 msgid "Ungültige Spielplan-ID im Zeitraum „%1$s“ (%2$s)."
 msgstr ""
 
 #. translators: 1: period label, 2: entered value
-#: includes/Data/TeamRepository.php:418
+#: includes/Data/TeamRepository.php:420
 #: build/admin.js:1
 #, php-format, js-format
 msgid "Ungültige Tabellen-ID im Zeitraum „%1$s“ (%2$s)."
 msgstr ""
 
 #. translators: 1: period label, 2: end date, 3: start date
-#: includes/Data/TeamRepository.php:422
+#: includes/Data/TeamRepository.php:424
 #: build/admin.js:1
 #, php-format, js-format
 msgid "Ungültiger Zeitraum „%1$s“: Enddatum (%2$s) liegt vor dem Startdatum (%3$s)."
 msgstr ""
 
 #. translators: 1: earlier period label, 2: following period label
-#: includes/Data/TeamRepository.php:457
+#: includes/Data/TeamRepository.php:460
 #, php-format
 msgid "Zeitraum „%1$s“ benötigt ein Enddatum, da danach „%2$s“ folgt."
 msgstr ""
 
 #. translators: 1: earlier period label, 2: its end date, 3: following period label, 4: its start date
-#: includes/Data/TeamRepository.php:460
+#: includes/Data/TeamRepository.php:463
 #: build/admin.js:1
 #, php-format, js-format
 msgid "Überlappung: „%1$s“ (bis %2$s) überschneidet sich mit „%3$s“ (ab %4$s)."
 msgstr ""
 
-#: includes/Data/TeamRepository.php:580
+#: includes/Data/TeamRepository.php:583
 msgid "Kein Zeitraum"
 msgstr ""
 
-#: includes/Data/TeamRepository.php:590
+#: includes/Data/TeamRepository.php:593
 msgid "Aktueller Zeitraum"
 msgstr ""
 
@@ -1413,6 +1416,10 @@ msgstr ""
 #: build/admin.js:1
 #, js-format
 msgid "„%1$s“ hat kein Enddatum, obwohl danach „%2$s“ folgt."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Ungültiger Zeitraum"
 msgstr ""
 
 #: build/admin.js:1

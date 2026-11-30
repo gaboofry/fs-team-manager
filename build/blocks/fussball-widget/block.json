@@ -9,16 +9,43 @@
   "description": "Zeigt Spielplan oder Tabelle einer Mannschaft über ein Widget von fussball.de an.",
   "textdomain": "fabriel-team-manager",
   "attributes": {
-    "team": { "type": "string", "default": "auto" },
-    "view": { "type": "string", "default": "matches" },
-    "period": { "type": "string", "default": "current" },
-    "showTeamName": { "type": "boolean", "default": true },
-    "colorScheme": { "type": "string", "default": "" },
-    "backgroundColor": { "type": "string", "default": "" },
-    "textColor": { "type": "string", "default": "" },
-    "bodyBackgroundColor": { "type": "string", "default": "" }
+    "team": {
+      "type": "string",
+      "default": "auto"
+    },
+    "view": {
+      "type": "string",
+      "default": "matches"
+    },
+    "period": {
+      "type": "string",
+      "default": "current"
+    },
+    "showTeamName": {
+      "type": "boolean",
+      "default": true
+    },
+    "colorScheme": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": ""
+    },
+    "textColor": {
+      "type": "string",
+      "default": ""
+    },
+    "bodyBackgroundColor": {
+      "type": "string",
+      "default": ""
+    }
   },
-  "editorScript": ["fs-tm-design-js", "file:./index.js"],
+  "editorScript": [
+    "fs-tm-design-js",
+    "file:./index.js"
+  ],
   "style": "fs-tm-frontend-css",
   "viewScript": "fs-tm-frontend-js"
 }

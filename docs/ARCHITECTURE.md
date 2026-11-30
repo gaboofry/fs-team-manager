@@ -217,6 +217,7 @@ Datumsfeldern.
 | Methode | Zweck |
 | --- | --- |
 | `isPeriodActive($period, $date)` | Gilt der Zeitraum am Stichtag? |
+| `periodStatus($period, $date)` | Liefert den Status eines Zeitraums (`active`, `future`, `past`) |
 | `resolvePeriodIndex($periods, $date)` | Index des heute gültigen Zeitraums; Fallback: zuletzt gültiger (`is_fallback = true`) |
 | `getMergedPeriodsForView($team, $view)` | Zeiträume mit gleicher UUID werden zu einem Eintrag zusammengefasst |
 | `getActiveTeamIds($team, $date)` | Aktive IDs inkl. `period_label` und `is_fallback` |
