@@ -13,11 +13,31 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: PHP Syntax Check
+        run: find . -path ./node_modules -prune -o -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'npm'
+
+      - name: Version Consistency Check
+        run: |
+          HEADER_VER=$(grep -m1 -E '^\s*\*\s*Version:' fabriel-team-manager.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          CONST_VER=$(grep -m1 "define('FS_TM_VERSION'" fabriel-team-manager.php | sed -E "s/.*'([^']+)'.*/\1/" | tr -d '[:space:]')
+          STABLE_TAG=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/^Stable tag:\s*//' | tr -d '[:space:]')
+          PKG_VER=$(node -p "require('./package.json').version" | tr -d '[:space:]')
+          echo "Header=$HEADER_VER Const=$CONST_VER StableTag=$STABLE_TAG Package=$PKG_VER"
+          if [ "$HEADER_VER" != "$CONST_VER" ] || [ "$HEADER_VER" != "$STABLE_TAG" ] || [ "$HEADER_VER" != "$PKG_VER" ]; then
+            echo "Versionsabweichung erkannt!" >&2
+            exit 1
+          fi
 
       - name: Install Dependencies
         run: npm ci

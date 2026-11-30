@@ -21,7 +21,7 @@ und keine mitgelieferten Fremdbibliotheken.
 | `includes/` | PHP-Klassen (`FabrielSoftware\TeamManager\…`, PSR-4) |
 | `src/` | Quellen für JavaScript, SCSS und die beiden Blöcke |
 | `build/` | Erzeugt durch `npm run build` — nie von Hand bearbeiten |
-| `languages/` | Übersetzungsvorlage `fs-team-manager.pot` |
+| `languages/` | Übersetzungsvorlage `fabriel-team-manager.pot` |
 | `docs/` | Architektur, Design-System, Recht, Consent-Management, Prüfstand |
 | `.wordpress-org/` | Banner und Screenshots für das WordPress.org-Verzeichnis |
 
@@ -47,8 +47,8 @@ Rebuild-Befehl und Repository.
 Übersetzungsvorlage aktualisieren (benötigt WP-CLI):
 
 ```bash
-wp i18n make-pot . languages/fs-team-manager.pot \
-   --slug=fs-team-manager --domain=fs-team-manager \
+wp i18n make-pot . languages/fabriel-team-manager.pot \
+   --slug=fabriel-team-manager --domain=fabriel-team-manager \
    --exclude=node_modules,vendor,src
 ```
 
@@ -82,7 +82,7 @@ Fehlerberichte und Vorschläge bitte als Issue. Für Pull Requests gilt:
    Ursachen beheben.
 3. Ausgaben vollständig maskieren (`esc_html()`, `esc_attr()`, `esc_url()`); die
    Block-Ausgabe läuft zusätzlich durch `wp_kses()`.
-4. Neue Zeichenketten immer mit der Textdomain `fs-team-manager`.
+4. Neue Zeichenketten immer mit der Textdomain `fabriel-team-manager`.
 
 ## Marken
 

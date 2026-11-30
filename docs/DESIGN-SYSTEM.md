@@ -286,5 +286,5 @@ Die Checkliste:
 - [ ] Lazy-Load-Guards (`data-fs-tm-lazy`, `data-fstm-state`, `data-fstm-bound`)
       bleiben idempotent — keine doppelten `iframe`s, keine doppelten Listener.
 - [ ] Neue Hooks in `ARCHITECTURE.md` Abschnitt 7.1 dokumentiert.
-- [ ] Alle sichtbaren Zeichenketzen übersetzbar (`__()`, Textdomain
-      `fs-team-manager`).
+- [ ] Alle sichtbaren Zeichenketten übersetzbar (`__()`, Textdomain
+      `fabriel-team-manager`).

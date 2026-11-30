@@ -3,9 +3,9 @@ Contributors: fabrielsoftware
 Donate link: https://paypal.me/fabergab
 Tags: fussball, soccer, sports, tables, blocks
 Requires at least: 6.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,7 +130,7 @@ Nur, wenn Sie explizit den Modus „Ersetzen“ wählen. Der Standardmodus laute
 
 = Welche Daten speichert das Plugin in der Datenbank? =
 
-Mannschaften werden als interner Post-Type `fs_tm_team` gespeichert; Seitenzuordnung und Zeiträume liegen als Post-Meta vor. Zusätzlich existieren die Optionen `fs_tm_version`, `fs_tm_click_to_load` und `fs_tm_teams_restore_point` sowie ein Transient für die Seitenliste. Sämtliche Einträge werden bei einer Deinstallation des Plugins vollständig und sauber gelöscht.
+Mannschaften werden als interner Post-Type `fs_tm_team` gespeichert; Seitenzuordnung und Zeiträume liegen als Post-Meta vor. Zusätzlich existieren die Optionen `fs_tm_version`, `fs_tm_click_to_load`, `fs_tm_show_attribution` (Opt-in, Standard `0`) und `fs_tm_teams_restore_point` sowie ein Transient für die Seitenliste. Sämtliche Einträge werden bei einer Deinstallation des Plugins vollständig und sauber gelöscht.
 
 = Ich habe von einer älteren Version aktualisiert. Muss ich etwas tun? =
 
@@ -155,7 +155,8 @@ Vollständige Code-Beispiele für Complianz, Borlabs Cookie und Real Cookie Bann
 Dieses Plugin enthält keinen verschleierten, minifizierten oder auf sonstige Weise unlesbaren Code ohne Quelldatei. Zu jeder kompilierten Datei im Ordner `build/` liegt das lesbare Gegenstück im Ordner `src/` bei, und beide sind im ausgelieferten Paket enthalten:
 
 * `build/admin.js` und `build/admin.css` ← `src/admin/admin.js`, `src/admin/admin.scss`
-* `build/frontend.js` und `build/frontend.css` ← `src/frontend/frontend.js`, `src/frontend/frontend.scss`
+* `build/frontend.js` und `build/frontend.css` ← `src/frontend/frontend.js`, `src/frontend/frontend.scss`, `src/shared/contrast.js`
+* `build/design.js` ← `src/design/design.js`, `src/shared/contrast.js`
 * `build/blocks/fussball-widget/index.js` ← `src/blocks/fussball-widget/index.js`, `edit.js`, `block.json`
 * `build/blocks/tables-overview/index.js` ← `src/blocks/tables-overview/index.js`, `edit.js`, `block.json`
 
@@ -197,6 +198,15 @@ Die öffentlichen Block-Filter `fs_tm_widget_card_html`, `fs_tm_tables_overview_
 5. DSGVO Zwei-Klick-Lösung: Integrierter Platzhalter, der externe iFrames von fussball.de blockiert, bis der Besucher explizit zustimmt.
 
 == Changelog ==
+
+= 1.2.6 =
+* Kompatibilität: Getestet und vorbereitet für WordPress 7.2 (jQuery-4-kompatibles Admin-Skript ohne veraltete Hilfsfunktionen).
+* Neu: Warnhinweis im Backend, wenn derselben WordPress-Seite mehrere Mannschaften zugewiesen werden.
+* Behoben: JSON-Import unter Windows-Servern schlug aufgrund von `wp_unslash()` auf den temporären Upload-Pfad fehl.
+* Behoben: Validierungsfehler aus `TeamRepository::sanitizeTeamsArray()` (ungültige UUIDs, Überschneidungen, Enddatum vor Startdatum) werden beim Import nun korrekt abgefangen und angezeigt.
+* Behoben: „Neuen Zeitraum hinzufügen“ klappt eine eingeklappte Zeitraum-Sektion nun automatisch auf; Tooltips und Überlappungs-Badges in gespeicherten Zeiträumen sowie das Absenden per Enter-Taste funktionieren zuverlässig.
+* Verbessert: Blockeditor-Mannschaftsdaten werden nur noch im Blockeditor lokalisiert statt bei jedem öffentlichen Seitenaufruf geladen.
+* Übersetzungen: Fehlende Zeichenketten im Frontend, Admin und Blockeditor ergänzt sowie die Übersetzungsvorlage aktualisiert.
 
 = 1.2.5 =
 * Geändert: Der optionale Hinweis unter den Karten lautet jetzt einheitlich „Eingebunden durch Fabriel Software Team-Manager“.
@@ -251,6 +261,9 @@ Die öffentlichen Block-Filter `fs_tm_widget_card_html`, `fs_tm_tables_overview_
 * Erstveröffentlichung.
 
 == Upgrade Notice ==
+
+= 1.2.6 =
+Vorbereitet für WordPress 7.2 / jQuery 4, behebt den JSON-Import unter Windows sowie Admin-UX-Probleme und ergänzt einen Warnhinweis bei doppelter Seitenzuordnung.
 
 = 1.2.5 =
 Einheitliche Schreibweise „Team-Manager“, schnellere Darstellung im Frontend und Hinweise auf neue Tabs für Screenreader.

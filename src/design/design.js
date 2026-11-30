@@ -6,7 +6,7 @@
  * Frontend entspricht.
  *
  * Das Modul wird als eigenes Skript ausgeliefert und über `window.fsTmDesign`
- * bereitgestellt, damit das Pro-Add-on dieselbe Umsetzung verwendet, statt sie zu
+ * bereitgestellt, damit Erweiterungen dieselbe Umsetzung verwenden, statt sie zu
  * kopieren.
  */
 
