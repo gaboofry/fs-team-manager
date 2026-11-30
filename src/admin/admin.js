@@ -223,7 +223,7 @@ import { __, sprintf } from '@wordpress/i18n';
     function snapshotFormInitialValues($form) {
         $form.find('input, select').each(function() {
             var $el = $(this);
-            if ($el.is(':checkbox')) {
+            if ($el.is('input[type="checkbox"]')) {
                 $el.data('initial-value', $el.is(':checked') ? '1' : '0');
             } else {
                 $el.data('initial-value', $el.val());
@@ -239,7 +239,7 @@ import { __, sprintf } from '@wordpress/i18n';
             var initVal = $el.data('initial-value');
             if (typeof initVal === 'undefined') return;
 
-            var curVal = $el.is(':checkbox') ? ($el.is(':checked') ? '1' : '0') : $el.val();
+            var curVal = $el.is('input[type="checkbox"]') ? ($el.is(':checked') ? '1' : '0') : $el.val();
             if (curVal !== initVal) {
                 $el.addClass('fs-tm-input-dirty');
                 hasChanges = true;
@@ -262,7 +262,7 @@ import { __, sprintf } from '@wordpress/i18n';
             var $el = $(this);
             var initVal = $el.data('initial-value');
             if (typeof initVal !== 'undefined') {
-                if ($el.is(':checkbox')) {
+                if ($el.is('input[type="checkbox"]')) {
                     $el.prop('checked', initVal === '1').trigger('change');
                 } else {
                     $el.val(initVal).trigger('input');
@@ -472,12 +472,12 @@ import { __, sprintf } from '@wordpress/i18n';
         }
     }
 
-    $(document).ready(function() {
+    $(function() {
         initView();
 
         // 2. Live-Suche
         $(document).on('input', '#fs-tm-search', function() {
-            var val = $.trim($(this).val()).toLowerCase();
+            var val = String($(this).val() || '').trim().toLowerCase();
             $('#fs-tm-team-sortable .fs-tm-team-card').each(function() {
                 var rowText = $(this).text().toLowerCase();
                 if (!val || rowText.indexOf(val) > -1) {
@@ -635,13 +635,13 @@ import { __, sprintf } from '@wordpress/i18n';
 
         // 7. Live Synchronisation & Dirty-State Auswertung
         $(document).on('input', '.fs-tm-team-name-input', function() {
-            var val = $.trim($(this).val());
+            var val = String($(this).val() || '').trim();
             var $card = $(this).closest('.fs-tm-team-card');
             $card.find('.fs-tm-team-title-text').text(val || __('Unbenanntes Team', 'fabriel-team-manager'));
         });
 
         $(document).on('input', '.period-label-input', function() {
-            var val = $.trim($(this).val());
+            var val = String($(this).val() || '').trim();
             var $pCard = $(this).closest('.fs-tm-period-card');
             $pCard.find('.fs-tm-period-title-text').text(val || __('Unbenannter Zeitraum', 'fabriel-team-manager'));
         });
@@ -680,7 +680,7 @@ import { __, sprintf } from '@wordpress/i18n';
                         $errCard.find('.fs-tm-period-card-body').slideDown(180);
                     }
                     $('html, body').animate({ scrollTop: $firstError.offset().top - 80 }, 300);
-                    $firstError.focus();
+                    $firstError.trigger('focus');
                 }
                 showToast(__('Speichern blockiert:', 'fabriel-team-manager') + ' ' + idCheck.errorMsg, 'error');
                 return false;
@@ -858,17 +858,17 @@ import { __, sprintf } from '@wordpress/i18n';
             var target = $btn.data('target');
             var $wrap = $btn.closest('.fs-tm-uuid-input-wrap');
             var $input = $wrap.find('.code-font');
-            var uuid = $.trim($input.val());
+            var uuid = String($input.val() || '').trim();
 
             if (!uuid) {
                 showToast(__('Bitte zuerst eine UUID in das Feld eintragen.', 'fabriel-team-manager'), 'warning');
-                $input.focus();
+                $input.trigger('focus');
                 return;
             }
 
             if (!isValidUuid(uuid)) {
                 showToast(__('Ungültiges UUID-Format (erwartet: 36 Zeichen mit Bindestrichen).', 'fabriel-team-manager'), 'error');
-                $input.focus();
+                $input.trigger('focus');
                 return;
             }
 
