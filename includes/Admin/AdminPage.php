@@ -19,7 +19,14 @@ class AdminPage {
         $icon_data = 'data:image/svg+xml;base64,' . base64_encode(TeamRepository::getSvgIcon());
         $cap       = Plugin::capability();
         add_menu_page('Fabriel Team Manager', 'Fabriel Software', $cap, 'fs-tm-manager', array(__CLASS__, 'renderHubPage'), $icon_data, 30);
-        add_submenu_page('fs-tm-manager', 'Fabriel Software &bull; Teams &amp; Widgets', '⚽ Teams &amp; Widgets', $cap, 'fs-tm-manager', array(__CLASS__, 'renderHubPage'));
+        add_submenu_page(
+            'fs-tm-manager',
+            'Fabriel Software &bull; ' . __('Teams & Widgets', 'fabriel-team-manager'),
+            '⚽ ' . __('Teams & Widgets', 'fabriel-team-manager'),
+            $cap,
+            'fs-tm-manager',
+            array(__CLASS__, 'renderHubPage')
+        );
         do_action('fs_tm_admin_menu', $cap);
 
         // Zuletzt, damit die Einstellungen unter den Seiten der Add-ons stehen.
@@ -536,7 +543,7 @@ echo wp_kses(
                                                     <span class="fs-tm-help-tip" data-tip="<?php esc_attr_e('UUID aus dem Einbettungscode von fussball.de (data-type „team-matches“).', 'fabriel-team-manager'); ?>">?</span>
                                                 </label>
                                                 <div class="fs-tm-uuid-input-wrap">
-                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_matches]" value="<?php echo esc_attr($p_matches); ?>" class="fs-tm-input code-font <?php echo $matches_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="z. B. 01234567-89ab-cdef-0123-456789abcdef">
+                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_matches]" value="<?php echo esc_attr($p_matches); ?>" class="fs-tm-input code-font <?php echo $matches_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="<?php esc_attr_e('z. B. 01234567-89ab-cdef-0123-456789abcdef', 'fabriel-team-manager'); ?>">
                                                     <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="matches" title="<?php esc_attr_e('Widget live testen / Vorschau', 'fabriel-team-manager'); ?>">
                                                         <span class="dashicons dashicons-visibility"></span> <span><?php esc_html_e('Testen', 'fabriel-team-manager'); ?></span>
                                                     </button>
@@ -550,7 +557,7 @@ echo wp_kses(
                                                     <span class="fs-tm-help-tip" data-tip="<?php esc_attr_e('UUID aus dem Einbettungscode von fussball.de (data-type „table“).', 'fabriel-team-manager'); ?>">?</span>
                                                 </label>
                                                 <div class="fs-tm-uuid-input-wrap">
-                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_table]" value="<?php echo esc_attr($p_table); ?>" class="fs-tm-input code-font <?php echo $table_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="z. B. 01234567-89ab-cdef-0123-456789abcdef">
+                                                    <input type="text" name="team[periods][<?php echo esc_attr($p_idx); ?>][id_table]" value="<?php echo esc_attr($p_table); ?>" class="fs-tm-input code-font <?php echo $table_invalid ? 'fs-tm-input-error' : ''; ?>" placeholder="<?php esc_attr_e('z. B. 01234567-89ab-cdef-0123-456789abcdef', 'fabriel-team-manager'); ?>">
                                                     <button type="button" class="button button-secondary fs-tm-btn-test-uuid" data-target="table" title="<?php esc_attr_e('Widget live testen / Vorschau', 'fabriel-team-manager'); ?>">
                                                         <span class="dashicons dashicons-visibility"></span> <span><?php esc_html_e('Testen', 'fabriel-team-manager'); ?></span>
                                                     </button>

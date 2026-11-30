@@ -463,9 +463,9 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
             link.rel = 'noopener noreferrer';
             link.setAttribute('aria-label', newTabLabel(link.textContent));
 
-            el.appendChild(document.createTextNode('Eingebunden durch '));
+            el.appendChild(document.createTextNode(t('attributionPrefix', 'Eingebunden durch') + ' '));
             el.appendChild(link);
-            el.appendChild(document.createTextNode(' Team-Manager'));
+            el.appendChild(document.createTextNode(' ' + t('attributionSuffix', 'Team-Manager')));
         }
 
         // Bei aktiver Zwei-Klick-Lösung: Link zum Widerruf der Einwilligung
@@ -476,7 +476,7 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
             var resetLink = document.createElement('a');
             resetLink.href = '#';
             resetLink.className = 'fs-tm-consent-reset-link';
-            resetLink.textContent = 'Widget-Einwilligung zurücksetzen';
+            resetLink.textContent = t('consentReset', 'Widget-Einwilligung zurücksetzen');
             el.appendChild(resetLink);
         }
 

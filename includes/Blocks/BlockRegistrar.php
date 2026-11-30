@@ -124,6 +124,9 @@ class BlockRegistrar {
                 'consentButton'       => __('Inhalt laden', 'fabriel-team-manager'),
                 'consentProviderLink' => __('Zur Website des Anbieters', 'fabriel-team-manager'),
                 'newTab'              => __('öffnet in neuem Tab', 'fabriel-team-manager'),
+                'attributionPrefix'   => __('Eingebunden durch', 'fabriel-team-manager'),
+                'attributionSuffix'   => __('Team-Manager', 'fabriel-team-manager'),
+                'consentReset'        => __('Widget-Einwilligung zurücksetzen', 'fabriel-team-manager'),
             ),
         ));
     }

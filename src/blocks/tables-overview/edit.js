@@ -44,7 +44,7 @@ export default function Edit({ attributes, setAttributes }) {
             <div {...blockProps}>
                 <div style={{ padding: '12px 18px', background: 'var(--fs-tm-card-head-bg)', color: 'var(--fs-tm-card-ink)', textAlign: 'center', fontWeight: 700, fontSize: '14px' }}>
                     <span style={{ marginRight: '6px' }}>🏆</span>
-                    Tabellen-Übersicht (Grid)
+                    {__('Tabellen-Übersicht (Grid)', 'fabriel-team-manager')}
                 </div>
                 <div style={{ padding: '18px 20px', background: 'var(--fs-tm-card-body-bg)', color: 'var(--fs-tm-body-ink)', textAlign: 'center', fontSize: '13px' }}>
                     <strong style={{ display: 'block', marginBottom: '4px' }}>{__('Raster-Ansicht', 'fabriel-team-manager')} ({columns} {__('Spalten', 'fabriel-team-manager')})</strong>
