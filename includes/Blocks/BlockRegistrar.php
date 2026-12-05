@@ -110,7 +110,11 @@ class BlockRegistrar {
 
         $asset_file = FS_TM_PATH . 'build/frontend.asset.php';
         $asset      = file_exists($asset_file) ? require $asset_file : array('dependencies' => array(), 'version' => FS_TM_VERSION);
-        wp_register_script('fs-tm-frontend-js', FS_TM_URL . 'build/frontend.js', $asset['dependencies'], $asset['version'], true);
+        // defer: Das Skript startet ohnehin erst mit DOMContentLoaded. Vor WP 6.3 gilt das Array als in_footer = true.
+        wp_register_script('fs-tm-frontend-js', FS_TM_URL . 'build/frontend.js', $asset['dependencies'], $asset['version'], array(
+            'in_footer' => true,
+            'strategy'  => 'defer',
+        ));
         wp_localize_script('fs-tm-frontend-js', 'fsTmFrontend', array(
             'widgetScriptUrl'  => TeamRepository::widgetScriptUrl(),
             'clickToLoad'      => TeamRepository::clickToLoadEnabled(),
