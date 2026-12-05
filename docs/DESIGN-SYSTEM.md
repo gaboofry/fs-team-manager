@@ -288,3 +288,10 @@ Die Checkliste:
 - [ ] Neue Hooks in `ARCHITECTURE.md` Abschnitt 7.1 dokumentiert.
 - [ ] Alle sichtbaren Zeichenketten übersetzbar (`__()`, Textdomain
       `fabriel-team-manager`).
+
+## Barrierefreiheit (verbindlich)
+
+Ziel ist WCAG 2.2 AAA: Text mindestens 7:1, großer Text mindestens 4.5:1, Bedienelemente und
+Fokusanzeige mindestens 3:1. Gedämpfte Schriftfarben werden gegen jede Fläche berechnet, auf der
+sie stehen; Text wird nie per `opacity` abgeschwächt. Die vollständigen Regeln und die Prüfung vor
+jedem Release stehen in `AGENTS.md` im Wurzelverzeichnis des Repositorys.

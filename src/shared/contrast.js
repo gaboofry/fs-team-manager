@@ -12,8 +12,11 @@
 
 export const INK_DARK = '#0f172a';
 export const INK_LIGHT = '#ffffff';
-export const MIN_TEXT = 4.5;
-export const MIN_LARGE = 3.0;
+/** WCAG 2.2 AAA (1.4.6): Text 7:1, großer Text (ab 24px bzw. 18,66px fett) 4.5:1. */
+export const MIN_TEXT = 7.0;
+export const MIN_LARGE = 4.5;
+/** Bedienelemente, Rahmen und Fokusanzeige (1.4.11; dafür gibt es keine AAA-Stufe). */
+export const MIN_UI = 3.0;
 
 function hueChannel(p, q, t) {
     let value = t;
@@ -149,12 +152,17 @@ export function step(background, amount) {
     return mix(ink(background), background, amount);
 }
 
-export function softInk(background, amount = 32, minRatio = MIN_TEXT) {
+/**
+ * Zurückgenommene Schriftfarbe mit Mindestkontrast. `alsoOn` nennt weitere Flächen, auf denen
+ * dieselbe Farbe steht (abgesetzte Bereiche); der Kontrast muss auf allen erreicht werden.
+ */
+export function softInk(background, amount = 32, minRatio = MIN_TEXT, alsoOn = []) {
     const strong = ink(background);
+    const surfaces = [background].concat(alsoOn);
 
     for (let current = amount; current > 0; current -= 4) {
         const candidate = mix(background, strong, current);
-        if (ratio(candidate, background) >= minRatio) return candidate;
+        if (surfaces.every((color) => ratio(candidate, color) >= minRatio)) return candidate;
     }
     return strong;
 }
@@ -163,17 +171,19 @@ export function surface(background) {
     const bg = normalize(background) || INK_LIGHT;
     const strong = ink(bg);
     const chipBg = mix(strong, bg, 90);
+    const sunken = mix(strong, bg, 5);
+    const raised = mix(strong, bg, 9);
 
     return {
         bg,
         is_dark: isDark(bg),
         ink: strong,
-        ink_soft: softInk(bg, 28, MIN_TEXT),
-        ink_faint: softInk(bg, 48, MIN_LARGE),
+        ink_soft: softInk(bg, 28, MIN_TEXT, [sunken, raised]),
+        ink_faint: softInk(bg, 48, MIN_TEXT, [sunken, raised]),
         line: mix(strong, bg, 14),
         line_strong: mix(strong, bg, 26),
-        sunken: mix(strong, bg, 5),
-        raised: mix(strong, bg, 9),
+        sunken,
+        raised,
         chip_bg: chipBg,
         chip_ink: ink(chipBg),
     };

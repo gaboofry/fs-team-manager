@@ -18,11 +18,14 @@ class Contrast {
     /** Hellster Schriftton. */
     const INK_LIGHT = '#ffffff';
 
-    /** Mindestkontrast für Fließtext (WCAG 2.1 AA). */
-    const MIN_TEXT = 4.5;
+    /** Mindestkontrast für Text (WCAG 2.2 AAA, 1.4.6). */
+    const MIN_TEXT = 7.0;
 
-    /** Mindestkontrast für Nebentext, Symbole und Rahmen (WCAG 2.1 AA, groß). */
-    const MIN_LARGE = 3.0;
+    /** Mindestkontrast für großen Text ab 24px bzw. 18,66px fett (WCAG 2.2 AAA, 1.4.6). */
+    const MIN_LARGE = 4.5;
+
+    /** Bedienelemente, Rahmen und Fokusanzeige (WCAG 2.2 1.4.11; dafür gibt es keine AAA-Stufe). */
+    const MIN_UI = 3.0;
 
     /**
      * Zerlegt eine CSS-Farbe in ihre Kanäle.
@@ -209,17 +212,31 @@ class Contrast {
     /**
      * Zurückgenommene Schriftfarbe, die den geforderten Mindestkontrast einhält.
      *
-     * @param int   $amount    Gewünschte Rücknahme in Prozent.
-     * @param float $min_ratio Kontrast, der nicht unterschritten werden darf.
+     * @param int      $amount    Gewünschte Rücknahme in Prozent.
+     * @param float    $min_ratio Kontrast, der nicht unterschritten werden darf.
+     * @param string[] $also_on   Weitere Flächen, auf denen dieselbe Farbe steht; der Kontrast muss auf allen erreicht werden.
      */
-    public static function softInk($background, $amount = 32, $min_ratio = self::MIN_TEXT) {
-        $ink = self::ink($background);
+    public static function softInk($background, $amount = 32, $min_ratio = self::MIN_TEXT, array $also_on = array()) {
+        $ink      = self::ink($background);
+        $surfaces = array_merge(array($background), $also_on);
 
         for ($step = (int) $amount; $step > 0; $step -= 4) {
             $candidate = self::mix($background, $ink, $step);
-            if (self::ratio($candidate, $background) >= $min_ratio) return $candidate;
+            if (self::meetsOnAll($candidate, $surfaces, $min_ratio)) return $candidate;
         }
         return $ink;
+    }
+
+    /**
+     * Ob eine Schriftfarbe auf allen genannten Flächen den Mindestkontrast erreicht.
+     *
+     * @param string[] $surfaces Flächenfarben.
+     */
+    private static function meetsOnAll($color, array $surfaces, $min_ratio) {
+        foreach ($surfaces as $surface) {
+            if (self::ratio($color, $surface) < $min_ratio) return false;
+        }
+        return true;
     }
 
     /**
@@ -236,17 +253,19 @@ class Contrast {
 
         $ink     = self::ink($bg);
         $chip_bg = self::mix($ink, $bg, 90);
+        $sunken  = self::mix($ink, $bg, 5);
+        $raised  = self::mix($ink, $bg, 9);
 
         return array(
             'bg'          => $bg,
             'is_dark'     => self::isDark($bg),
             'ink'         => $ink,
-            'ink_soft'    => self::softInk($bg, 28, self::MIN_TEXT),
-            'ink_faint'   => self::softInk($bg, 48, self::MIN_LARGE),
+            'ink_soft'    => self::softInk($bg, 28, self::MIN_TEXT, array($sunken, $raised)),
+            'ink_faint'   => self::softInk($bg, 48, self::MIN_TEXT, array($sunken, $raised)),
             'line'        => self::mix($ink, $bg, 14),
             'line_strong' => self::mix($ink, $bg, 26),
-            'sunken'      => self::mix($ink, $bg, 5),
-            'raised'      => self::mix($ink, $bg, 9),
+            'sunken'      => $sunken,
+            'raised'      => $raised,
             'chip_bg'     => $chip_bg,
             'chip_ink'    => self::ink($chip_bg),
         );
