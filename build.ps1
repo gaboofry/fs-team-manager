@@ -15,13 +15,21 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
 if (-not (Test-Path 'node_modules')) {
     Write-Host '[INFO] Installiere npm-Abhaengigkeiten (@wordpress/scripts)...' -ForegroundColor Yellow
     npm install
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host '[ERROR] npm install fehlgeschlagen!' -ForegroundColor Red
+        Exit $LASTEXITCODE
+    }
 } else {
     Write-Host '[OK] npm-Abhaengigkeiten bereits vorhanden.' -ForegroundColor Green
 }
 
-# 3. Assets kompilieren
+# 3. Assets kompilieren (inkl. lokaler Versionskonsistenzpruefung via webpack.config.js)
 Write-Host '[INFO] Kompiliere React/JSX, SCSS und Block-Assets...' -ForegroundColor Yellow
 npm run build
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[ERROR] Build fehlgeschlagen (Exit-Code $LASTEXITCODE)!" -ForegroundColor Red
+    Exit $LASTEXITCODE
+}
 
 if (-not (Test-Path 'build')) {
     Write-Host '[ERROR] Build fehlgeschlagen: Ordner build wurde nicht erstellt!' -ForegroundColor Red
