@@ -39,3 +39,4 @@ Fabriel-Software-Suite; dieselben Regeln stehen in allen Suite-Repositories.
 - Die Hooks der Pro-Schnittstelle (`fs_tm_addon_active`, `fs_tm_register_addon_blocks`, `fs_tm_admin_pages`, `fs_tm_import_external_backup`, `fs_tm_allowed_card_html`, `fs_tm_design_palette`) nicht umbenennen; das Pro-Add-on bricht sonst stillschweigend.
 - Oberfläche, Kommentare, Commit-Nachrichten und Dokumentation sind deutsch.
 - Gearbeitet wird immer in einem eigenen Branch.
+- **Versionskonsistenz:** Bei jedem Versionssprung müssen `fabriel-team-manager.php` (Header `Version:` und `FS_TM_VERSION`), `readme.txt` (`Stable tag:`), `package.json`, `package-lock.json` (ausschließlich die eigenen Wurzel-Einträge, niemals per globalem Suchen/Ersetzen über Drittpakete) und alle `src/blocks/*/block.json` gemeinsam aktualisiert werden. `npm run build` prüft dies lokal über das `VersionConsistencyPlugin` in `webpack.config.js` und bricht bei Abweichungen ab.

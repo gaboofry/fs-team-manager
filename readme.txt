@@ -5,7 +5,7 @@ Tags: fussball, soccer, sports, tables, blocks
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,10 @@ Die öffentlichen Block-Filter `fs_tm_widget_card_html`, `fs_tm_tables_overview_
 
 == Changelog ==
 
+= 1.2.9 =
+* Behoben: Block-Metadaten (`block.json`) an die aktuelle Plugin-Version angeglichen und versehentlich geänderte Paketversionen in `package-lock.json` korrigiert.
+* Verbessert: Der lokale Build prüft nun automatisch die Versionskonsistenz über Plugin-Header, Konstante, `readme.txt`, `package.json`, `package-lock.json` und alle `block.json`-Dateien.
+
 = 1.2.8 =
 * Barrierefreiheit: Berechnete Schriftfarben erfüllen jetzt WCAG 2.2 AAA – 7:1 für Text, 4.5:1 für großen Text. Die schwächste Nebentext-Farbe (`--fs-tm-faint`) war bisher nur auf 3:1 ausgelegt und gilt jetzt ebenfalls als Text.
 
@@ -267,6 +271,9 @@ Die öffentlichen Block-Filter `fs_tm_widget_card_html`, `fs_tm_tables_overview_
 * Erstveröffentlichung.
 
 == Upgrade Notice ==
+
+= 1.2.9 =
+Enthält die Performance- (`defer`) und WCAG-2.2-AAA-Kontrastverbesserungen sowie konsistente Block-Metadaten.
 
 = 1.2.8 =
 Berechnete Schriftfarben erfüllen jetzt WCAG 2.2 AAA (7:1); Nebentexte werden dadurch etwas kräftiger dargestellt.
