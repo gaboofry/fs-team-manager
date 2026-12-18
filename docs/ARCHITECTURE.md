@@ -60,12 +60,18 @@ Hängt an `plugins_loaded` (Priorität: Standard = 10). Reihenfolge:
 
 | Konstante / Option | Zweck |
 | --- | --- |
-| `FS_TM_VERSION` | Aktuelle Plugin-Version (z. B. `1.2.6`) |
+| `FS_TM_VERSION` | Aktuelle Plugin-Version (z. B. `1.2.9`) |
 | `Plugin::API_VERSION` | Stabile API-Version für Add-on-Kompatibilitätsprüfung |
 | Option `fs_tm_version` | Zuletzt migrierte Version; wird bei Update verglichen |
 
 `TeamRepository::checkVersionAndMigrate()` läuft auf `init` (Priorität 6) und führt
 `migrateData()` aus, wenn `fs_tm_version < FS_TM_VERSION`.
+
+Folgende Dateien tragen die Plugin-Version und müssen bei jedem Release synchron bleiben:
+`fabriel-team-manager.php` (Header `Version:` und `FS_TM_VERSION`), `readme.txt` (`Stable tag:`),
+`package.json`, `package-lock.json` (Wurzel-Einträge) sowie alle `src/blocks/*/block.json`
+(und nach dem Build `build/blocks/*/block.json`). Das `VersionConsistencyPlugin` in
+`webpack.config.js` prüft diese Konsistenz bei jedem `npm run build` lokal.
 
 ---
 
@@ -124,7 +130,7 @@ fs-team-manager/
 │       └── tables-overview/       block.json | index.js | index.asset.php
 ├── languages/fabriel-team-manager.pot
 ├── package.json                   @wordpress/scripts ^27
-├── webpack.config.js              Einstiegspunkte + SourceHeaderPlugin (Quellhinweis)
+├── webpack.config.js              Einstiegspunkte, SourceHeaderPlugin + VersionConsistencyPlugin
 ├── composer.json                  PSR-4-Autoloader (optional, Fallback im Plugin-Header)
 ├── build.sh                       Build + ZIP-Verpackung (Linux/macOS)
 ├── build.ps1                      Build + ZIP-Verpackung (Windows)
@@ -426,6 +432,11 @@ die Daten übernommen — der Nutzer verliert seine Eingaben nicht.
   zugehörige Quelldatei in `src/`, den Rebuild-Befehl (`npm ci && npm run build`)
   und die Repository-URL nennt. Damit ist zu jeder ausgelieferten kompilierten
   Datei die menschenlesbare Quelle auffindbar (WordPress-Richtlinien 1 und 4).
+- `webpack.config.js` enthält zusätzlich das `VersionConsistencyPlugin`: Es prüft
+  bei jedem `npm run build` lokal die Versionskonsistenz zwischen Plugin-Header,
+  `FS_TM_VERSION`, `readme.txt` (`Stable tag`), `package.json`, `package-lock.json`
+  (Wurzel-Einträge) und allen `src/blocks/*/block.json` sowie `build/blocks/*/block.json`
+  und bricht den Build bei Abweichungen mit Fehler ab.
 - `build.sh` (Linux/macOS) und `build.ps1` (Windows) bauen, erzeugen die `.pot`
   (via WP-CLI) und packen das ZIP. Das ZIP enthält neben `build/` immer auch
   `src/`, `package.json`, `package-lock.json` und `webpack.config.js`, damit die
