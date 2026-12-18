@@ -112,9 +112,13 @@ class Scheme {
             : Contrast::pageBackground();
         $page = Contrast::surface($page_bg);
 
+        // Die gedämpfte Kopfschrift steht auch auf der Kartenfläche (--fs-tm-card-bg).
+        $head_surfaces = array($head['sunken'], $head['raised'], $palette['head_bg']);
         if ($palette['head_text'] !== '') {
             $head['ink']      = $palette['head_text'];
-            $head['ink_soft'] = Contrast::mix($palette['head_text'], $head_bg, 72);
+            $head['ink_soft'] = self::softenedText($palette['head_text'], $head_bg, $head_surfaces);
+        } else {
+            $head['ink_soft'] = Contrast::softInk($head_bg, 28, Contrast::MIN_TEXT, $head_surfaces);
         }
 
         return array(
@@ -144,6 +148,30 @@ class Scheme {
             '--fs-tm-body-chip-bg'     => $body['chip_bg'],
             '--fs-tm-body-chip-ink'    => $body['chip_ink'],
         );
+    }
+
+    /**
+     * Gedämpfte Fassung einer selbst gewählten Schriftfarbe: so wenig Rücknahme wie nötig, damit der
+     * Mindestkontrast (WCAG 2.2 AAA) auf allen Flächen erhalten bleibt; sonst die Schriftfarbe selbst.
+     *
+     * @param string   $text       Gewählte Schriftfarbe.
+     * @param string   $background Fläche, mit der gemischt wird.
+     * @param string[] $surfaces   Weitere Flächen, auf denen die Farbe steht.
+     */
+    private static function softenedText($text, $background, array $surfaces) {
+        $surfaces[] = $background;
+        for ($share = 72; $share < 100; $share += 4) {
+            $candidate = Contrast::mix($text, $background, $share);
+            $ok        = true;
+            foreach ($surfaces as $surface) {
+                if (Contrast::ratio($candidate, $surface) < Contrast::MIN_TEXT) {
+                    $ok = false;
+                    break;
+                }
+            }
+            if ($ok) return $candidate;
+        }
+        return $text;
     }
 
     /**

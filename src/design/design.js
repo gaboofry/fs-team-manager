@@ -19,6 +19,7 @@ import {
     INK_LIGHT,
     MIN_TEXT,
     MIN_LARGE,
+    MIN_UI,
     rgb,
     hex,
     normalize,
@@ -40,6 +41,7 @@ export {
     INK_LIGHT,
     MIN_TEXT,
     MIN_LARGE,
+    MIN_UI,
     rgb,
     hex,
     normalize,
@@ -93,6 +95,19 @@ export function resolve(attributes = {}) {
     return base;
 }
 
+/**
+ * Gedämpfte Fassung einer selbst gewählten Schriftfarbe: so wenig Rücknahme wie nötig, damit der
+ * Mindestkontrast (WCAG 2.2 AAA) auf allen Flächen erhalten bleibt; sonst die Schriftfarbe selbst.
+ */
+function softenedText(text, background, surfaces) {
+    const all = surfaces.concat([background]);
+    for (let share = 72; share < 100; share += 4) {
+        const candidate = mix(text, background, share);
+        if (all.every((color) => ratio(candidate, color) >= MIN_TEXT)) return candidate;
+    }
+    return text;
+}
+
 export function variables(palette) {
     const headBg = isDark(palette.head_bg)
         ? mix('#000000', palette.head_bg, 20)
@@ -102,9 +117,13 @@ export function variables(palette) {
     const body = surface(palette.body_bg);
     const page = surface(palette.page_bg || INK_LIGHT);
 
+    // Die gedämpfte Kopfschrift steht auch auf der Kartenfläche (--fs-tm-card-bg).
+    const headSurfaces = [head.sunken, head.raised, palette.head_bg];
     if (palette.head_text) {
         head.ink = palette.head_text;
-        head.ink_soft = mix(palette.head_text, headBg, 72);
+        head.ink_soft = softenedText(palette.head_text, headBg, headSurfaces);
+    } else {
+        head.ink_soft = softInk(headBg, 28, MIN_TEXT, headSurfaces);
     }
 
     return {
