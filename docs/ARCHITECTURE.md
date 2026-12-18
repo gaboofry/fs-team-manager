@@ -433,7 +433,9 @@ die Daten übernommen — der Nutzer verliert seine Eingaben nicht.
   mitgepackt.
 - Registrierte Handles:
   - `fs-tm-admin-css` / `fs-tm-admin-js` — Admin
-  - `fs-tm-frontend-css` / `fs-tm-frontend-js` — Frontend (nur auf Seiten mit Block)
+  - `fs-tm-frontend-css` / `fs-tm-frontend-js` — Frontend (nur auf Seiten mit Block); das Skript
+    lädt mit `strategy: defer` im Footer und startet mit `DOMContentLoaded`. Hängt ein blockierendes
+    Add-on-Skript davon ab, stuft WordPress `defer` selbst zurück.
   - `fussballde-widgets` — externes fussball.de-Skript (nur bei Bedarf)
 - Add-ons können die registrierten Handles als Abhängigkeit ihrer eigenen
   Assets deklarieren.
