@@ -5,7 +5,7 @@ Tags: fussball, soccer, sports, tables, blocks
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,10 @@ Die öffentlichen Block-Filter `fs_tm_widget_card_html`, `fs_tm_tables_overview_
 
 == Changelog ==
 
+= 1.2.10 =
+* Neu: Unterstützung der offiziellen WP Consent API (Site-Health-Anmeldung, Registrierung der Zwei-Klick-Speichereinträge und des Dienstes fussball.de via `wp_add_cookie_info()`, cache-sicherer Slot-Modus bei aktivem Consent-Management-Plugin inklusive Live-Reaktion auf Zustimmung und Widerruf).
+* Verbessert: `BlockRegistrar::renderWidgetSlot()` ist jetzt öffentlich zugänglich, damit Add-ons denselben cache-sicheren Einwilligungs-Slot nutzen können.
+
 = 1.2.9 =
 * Behoben: Block-Metadaten (`block.json`) an die aktuelle Plugin-Version angeglichen und versehentlich geänderte Paketversionen in `package-lock.json` korrigiert.
 * Verbessert: Der lokale Build prüft nun automatisch die Versionskonsistenz über Plugin-Header, Konstante, `readme.txt`, `package.json`, `package-lock.json` und alle `block.json`-Dateien.
@@ -271,6 +275,9 @@ Die öffentlichen Block-Filter `fs_tm_widget_card_html`, `fs_tm_tables_overview_
 * Erstveröffentlichung.
 
 == Upgrade Notice ==
+
+= 1.2.10 =
+Integriert die offizielle WP Consent API für automatische, seiten-cache-sichere Steuerung externer fussball.de-Widgets bei aktivem Consent-Management-Plugin.
 
 = 1.2.9 =
 Enthält die Performance- (`defer`) und WCAG-2.2-AAA-Kontrastverbesserungen sowie konsistente Block-Metadaten.
