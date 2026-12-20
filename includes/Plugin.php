@@ -8,6 +8,7 @@ class Plugin {
     const API_VERSION = '1.0';
 
     public static function init() {
+        Support\ConsentApi::init();
         Data\TeamRepository::init();
         Admin\AdminPage::init();
         Admin\SettingsPage::init();

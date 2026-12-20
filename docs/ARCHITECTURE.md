@@ -47,12 +47,13 @@ Schlägt eine Prüfung fehl, wird das Plugin deaktiviert und ein `wp_die()` mit
 
 Hängt an `plugins_loaded` (Priorität: Standard = 10). Reihenfolge:
 
-1. `Data\TeamRepository::init()` — registriert den Post-Type und prüft die Version
-2. `Admin\AdminPage::init()` — Menü, Assets, AJAX, `admin_init`-Handler
-3. `Admin\SettingsPage::init()` — `admin_init`-Handler für die Einstellungsseite
-4. `Blocks\BlockRegistrar::init()` — Blockkategorie, `init`-Registrierung + Editor-Daten auf `enqueue_block_editor_assets`
-5. `Design\StyleProvider::init()` — zentrale `:root`-CSS-Variablen für Frontend & Editor
-6. `do_action('fs_tm_loaded', self::API_VERSION)` — Startpunkt für Add-ons
+1. `Support\ConsentApi::init()` — meldet das Plugin bei der WP Consent API an (`wp_consent_api_registered_{$plugin}`) und registriert Cookie-/Storage-/Service-Infos auf `init`
+2. `Data\TeamRepository::init()` — registriert den Post-Type und prüft die Version
+3. `Admin\AdminPage::init()` — Menü, Assets, AJAX, `admin_init`-Handler
+4. `Admin\SettingsPage::init()` — `admin_init`-Handler für die Einstellungsseite
+5. `Blocks\BlockRegistrar::init()` — Blockkategorie, `init`-Registrierung, Frontend-Lokalisierung auf `wp_enqueue_scripts` (`PHP_INT_MAX - 50`) + Editor-Daten auf `enqueue_block_editor_assets`
+6. `Design\StyleProvider::init()` — zentrale `:root`-CSS-Variablen für Frontend & Editor
+7. `do_action('fs_tm_loaded', self::API_VERSION)` — Startpunkt für Add-ons
 
 *(Hinweis: Übersetzungen lädt WordPress seit 4.6 für WordPress.org-Plugins automatisch; Skript-Übersetzungen registriert `BlockRegistrar`/`AdminPage` per `wp_set_script_translations()`.)*
 
@@ -104,6 +105,7 @@ fs-team-manager/
 │   │   ├── Scheme.php             Farbschema der Karten, abgeleitete Custom-Properties
 │   │   └── StyleProvider.php      Zentrale Farbvorgabe als :root-Variablen
 │   ├── Support/
+│   │   ├── ConsentApi.php         Anbindung an die offizielle WP Consent API (Site Health, Cookie-/Service-Info, CMP-Erkennung)
 │   │   └── Contrast.php           Farbmathematik nach WCAG 2.1 (Leuchtdichte, Kontrast)
 │   └── Blocks/
 │       └── BlockRegistrar.php     Blockkategorie, Registrierung, Rendering
@@ -263,8 +265,7 @@ Konventionen:
 2. Farbattribute heißen einheitlich `backgroundColor`, `textColor`, `bodyBackgroundColor`.
    Leer bedeutet: Theme-Palette verwenden (Fallback-Kette, siehe Design-System).
 3. Der Renderer gibt `''` zurück, wenn keine Daten vorliegen — kein leerer Rahmen.
-4. Externe Inhalte laufen immer über `renderWidgetSlot()` mit Zwei-Klick-Lösung
-   und `fs_tm_load_remote_widgets`.
+4. Externe Inhalte laufen immer über `BlockRegistrar::renderWidgetSlot()` (`public static`, auch für Add-ons nutzbar) mit Zwei-Klick-Lösung, WP-Consent-API-Slot-Modus und `fs_tm_load_remote_widgets`.
 
 ### 6.1 Rendering: `fstm/fussball-widget`
 
@@ -337,6 +338,8 @@ Klassen, sondern ausschließlich über diese neutralen Hooks und Filter.
 | `fs_tm_sanitize_team_entry` | Filter: Mannschaftsdaten bereinigen |
 | `fs_tm_load_remote_widgets` | Filter: Externe Inhalte komplett unterbinden (Anbindung an Consent-Plugins, siehe `docs/CONSENT-MANAGEMENT.md`) |
 | `fs_tm_click_to_load` | Filter: Zwei-Klick-Lösung überschreiben |
+| `fs_tm_consent_category` | Filter: WP-Consent-API-Kategorie für fussball.de-Widgets (Standard: `'marketing'`) |
+| `fs_tm_consent_service` | Filter: WP-Consent-API-Dienstname für fussball.de-Widgets (Standard: `'fussball.de'`) |
 | `fs_tm_show_attribution` | Filter: Frontend-Credit überschreiben (Standard: aus) |
 | `fs_tm_widget_script_url` | Filter: Skript-URL von fussball.de |
 | `fs_tm_recognized_blocks` | Filter: Blocknamen für die Seiten-Erkennung |

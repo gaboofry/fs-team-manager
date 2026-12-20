@@ -3,15 +3,18 @@ namespace FabrielSoftware\TeamManager\Blocks;
 
 use FabrielSoftware\TeamManager\Data\TeamRepository;
 use FabrielSoftware\TeamManager\Design\Scheme;
+use FabrielSoftware\TeamManager\Support\ConsentApi;
 
 if (!defined('ABSPATH')) exit;
 
 class BlockRegistrar {
     private static $widget_editor_handle = '';
+    private static $frontend_localized   = false;
 
     public static function init() {
         add_filter('block_categories_all', array(__CLASS__, 'addCategory'), 10, 2);
         add_action('init', array(__CLASS__, 'registerBlocks'));
+        add_action('wp_enqueue_scripts', array(__CLASS__, 'localizeFrontendData'), PHP_INT_MAX - 50);
         add_action('enqueue_block_editor_assets', array(__CLASS__, 'localizeBlockEditorData'));
     }
 
@@ -115,10 +118,24 @@ class BlockRegistrar {
             'in_footer' => true,
             'strategy'  => 'defer',
         ));
+    }
+
+    /**
+     * Übergibt Frontend-Konfiguration und Übersetzungen erst auf
+     * `wp_enqueue_scripts` (nach der WP Consent API auf `PHP_INT_MAX - 100`),
+     * damit CMP-Filter für den Einwilligungstyp bereits registriert sind.
+     */
+    public static function localizeFrontendData() {
+        if (self::$frontend_localized || !wp_script_is('fs-tm-frontend-js', 'registered')) {
+            return;
+        }
+        self::$frontend_localized = true;
+
         wp_localize_script('fs-tm-frontend-js', 'fsTmFrontend', array(
             'widgetScriptUrl'  => TeamRepository::widgetScriptUrl(),
             'clickToLoad'      => TeamRepository::clickToLoadEnabled(),
             'showAttribution'  => TeamRepository::attributionEnabled(),
+            'consentApi'       => ConsentApi::frontendConfig(),
             // Zeichenketten, die das Skript selbst erzeugt (Ladeanzeige und
             // der nach einem Widerruf neu aufgebaute Hinweis).
             'i18n'             => array(
@@ -245,10 +262,18 @@ class BlockRegistrar {
     }
 
     /**
-     * Erzeugt den Widget-Container. Ohne Zwei-Klick-Lösung entspricht die Ausgabe
-     * exakt dem Einbettungscode von fussball.de.
+     * Erzeugt den Widget-Container. Ohne Zwei-Klick-Lösung und ohne aktives
+     * Consent-Management (WP Consent API) entspricht die Ausgabe exakt dem
+     * Einbettungscode von fussball.de.
+     *
+     * Öffentlich, damit Add-ons denselben cache-sicheren Slot- und
+     * Einwilligungsmechanismus ohne Markup-Duplikate nutzen können.
+     *
+     * @param string $widget_id   Widget-UUID von fussball.de.
+     * @param string $widget_type Widget-Typ (z. B. 'team-matches', 'club-matches', 'table').
+     * @return string
      */
-    private static function renderWidgetSlot($widget_id, $widget_type) {
+    public static function renderWidgetSlot($widget_id, $widget_type) {
         if (empty($widget_id)) {
             return '<p class="fs-tm-no-data">' . esc_html__('Für diesen Zeitraum ist kein Widget hinterlegt.', 'fabriel-team-manager') . '</p>';
         }
@@ -256,7 +281,7 @@ class BlockRegistrar {
             return '<p class="fs-tm-no-data">' . esc_html__('Das Laden externer Inhalte ist auf dieser Website deaktiviert.', 'fabriel-team-manager') . '</p>';
         }
 
-        if (!TeamRepository::clickToLoadEnabled()) {
+        if (!TeamRepository::clickToLoadEnabled() && !ConsentApi::isCmpActive()) {
             wp_enqueue_script('fussballde-widgets');
             return sprintf(
                 '<div class="fussballde_widget" data-id="%s" data-type="%s" style="width: 100%%"></div>',
@@ -265,13 +290,18 @@ class BlockRegistrar {
             );
         }
 
-        // Zwei-Klick-Lösung: Der identische Container wird erst nach Bestätigung eingefügt.
+        // Zwei-Klick-Lösung oder aktives CMP über die WP Consent API:
+        // Der identische Container wird erst nach bestätigter Einwilligung
+        // clientseitig eingefügt – dadurch bleibt das HTML voll seiten-cache-sicher
+        // und vor der Einwilligung wird keine Verbindung zu fussball.de aufgebaut.
+        //
         // Reihenfolge der Bedienelemente: erst die Auswahl „merken“, dann die
         // Schaltfläche, die sie ausführt.
         //
-        // Das Skript wertet die gespeicherte Einwilligung aus. Es wird hier ausdrücklich
-        // angefordert, weil diese Methode auch über renderSingleWidget() aus Add-ons
-        // aufgerufen wird — dort greift das viewScript der Core-block.json nicht.
+        // Das Skript wertet die gespeicherte Einwilligung bzw. die WP Consent API
+        // aus. Es wird hier ausdrücklich angefordert, weil diese Methode auch
+        // außerhalb der Core-Blöcke (z. B. aus Add-ons) aufgerufen wird – dort
+        // greift das viewScript der Core-block.json nicht.
         wp_enqueue_script('fs-tm-frontend-js');
         wp_enqueue_style('fs-tm-frontend-css');
 

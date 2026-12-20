@@ -30,16 +30,115 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
     // Übersetzte Zeichenketten kommen über wp_localize_script aus PHP.
     var strings = settings.i18n || {};
 
+    // Konfiguration der offiziellen WP Consent API (aus BlockRegistrar::localizeFrontendData).
+    var consentApiConfig = settings.consentApi && typeof settings.consentApi === 'object'
+        ? settings.consentApi
+        : {};
+
     function t(key, fallback) {
         return typeof strings[key] === 'string' && strings[key] !== '' ? strings[key] : fallback;
+    }
+
+    function isTruthyFlag(value) {
+        return value === true || value === 1 || value === '1' || value === 'true';
+    }
+
+    function consentApiActive() {
+        return isTruthyFlag(consentApiConfig.active);
+    }
+
+    function consentCategory() {
+        return typeof consentApiConfig.category === 'string' && consentApiConfig.category !== ''
+            ? consentApiConfig.category
+            : 'marketing';
+    }
+
+    function consentService() {
+        return typeof consentApiConfig.service === 'string' && consentApiConfig.service !== ''
+            ? consentApiConfig.service
+            : 'fussball.de';
+    }
+
+    // Bei dynamischer Regionserkennung (z. B. GeoIP) setzt das CMP
+    // `waitfor_consent_hook`. Bis `wp_consent_type_defined` eintrifft und
+    // `window.wp_consent_type` definiert ist, darf keine Einwilligung
+    // angenommen werden.
+    function isWaitingForConsentType() {
+        var wait = isTruthyFlag(window.waitfor_consent_hook) ||
+            !!(window.consent_api && isTruthyFlag(window.consent_api.waitfor_consent_hook));
+        if (!wait) return false;
+        return typeof window.wp_consent_type === 'undefined' || window.wp_consent_type === '';
+    }
+
+    function readCookieFallback(name) {
+        var prefix = name + '=';
+        var cookies = (document.cookie || '').split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.indexOf(prefix) === 0) {
+                return cookie.substring(prefix.length);
+            }
+        }
+        return '';
+    }
+
+    function readConsentApiCookie(name) {
+        try {
+            if (typeof window.consent_api_get_cookie === 'function') {
+                return String(window.consent_api_get_cookie(name) || '');
+            }
+        } catch (err) {
+            /* Rückfall auf document.cookie unten. */
+        }
+        return readCookieFallback(name);
+    }
+
+    function isCategoryExplicitlyDenied() {
+        if (!consentApiActive()) return false;
+        var prefix = (window.consent_api && typeof window.consent_api.cookie_prefix === 'string' && window.consent_api.cookie_prefix !== '')
+            ? window.consent_api.cookie_prefix
+            : 'wp_consent';
+        return readConsentApiCookie(prefix + '_' + consentCategory()) === 'deny';
+    }
+
+    function isServiceExplicitlyDenied() {
+        if (!consentApiActive()) return false;
+        if (typeof window.wp_is_service_denied !== 'function') return false;
+        try {
+            return !!window.wp_is_service_denied(consentService());
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function hasConsentApiConsent() {
+        if (!consentApiActive()) return false;
+        if (isWaitingForConsentType()) return false;
+
+        try {
+            if (typeof window.wp_has_service_consent === 'function') {
+                return !!window.wp_has_service_consent(consentService());
+            }
+            if (typeof window.wp_has_consent === 'function') {
+                return !!window.wp_has_consent(consentCategory());
+            }
+        } catch (err) {
+            return false;
+        }
+
+        // WP Consent API ist serverseitig aktiv, JS-API aber noch nicht geladen:
+        // im Zweifel blockiert lassen, bis die Events oder `load` eintreffen.
+        return false;
     }
 
     // In-Memory-Fallback-Stufe: "einmal bestätigt in diesem Tab ⇒ nie
     // wieder fragen", auch wenn beide Speicher blockiert sind
     // (z. B. Private Browsing).
     var sessionConsentGiven = false;
+    var localRevokedInTab = false;
+    var domReady = false;
 
-    function hasStoredConsent() {
+    function hasLocalConsent() {
         if (sessionConsentGiven) return true;
         try {
             if (window.localStorage.getItem(CONSENT_KEY) === '1') return true;
@@ -50,8 +149,32 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
         return false;
     }
 
+    function clearLocalConsent() {
+        sessionConsentGiven = false;
+        try {
+            window.localStorage.removeItem(CONSENT_KEY);
+            window.sessionStorage.removeItem(CONSENT_SESSION_KEY);
+        } catch (err) {
+            /* Speicher nicht verfügbar – In-Memory-Flag wurde bereits zurückgesetzt. */
+        }
+    }
+
+    function hasWidgetConsent() {
+        if (localRevokedInTab) return false;
+        if (sessionConsentGiven) return true;
+        if (consentApiActive()) {
+            if (isWaitingForConsentType()) return false;
+            if (hasConsentApiConsent()) return true;
+            if (isServiceExplicitlyDenied() || isCategoryExplicitlyDenied()) {
+                return false;
+            }
+        }
+        return hasLocalConsent();
+    }
+
     function storeConsent(remember) {
         sessionConsentGiven = true;
+        localRevokedInTab = false;
         try {
             if (remember) {
                 window.localStorage.setItem(CONSENT_KEY, '1');
@@ -63,13 +186,11 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
         }
     }
 
-    // Die Zwei-Klick-Lösung gilt als aktiv, sobald die Seite einen Slot
-    // enthält - unabhängig davon, ob das lokalisierte Flag ankommt. Slots
-    // können auch von Add-ons stammen, die dieses Skript nur als
-    // Abhängigkeit mitladen; ohne diese Erkennung bliebe die gespeicherte
-    // Zustimmung dort wirkungslos.
-    function clickToLoadActive() {
-        if (settings.clickToLoad) return true;
+    // Der Slot-Modus gilt als aktiv, sobald die Zwei-Klick-Lösung oder ein
+    // CMP über die WP Consent API aktiv ist – oder die Seite einen Slot
+    // enthält (z. B. aus einem Add-on, das dieses Skript mitlädt).
+    function slotModeActive() {
+        if (settings.clickToLoad || consentApiActive()) return true;
         return !!document.querySelector('.fs-tm-widget-slot[data-widget-id]');
     }
 
@@ -353,7 +474,7 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
         }
 
         var observer = new window.MutationObserver(function() {
-            if (!hasStoredConsent() || consentObserverBusy) return;
+            if (!hasWidgetConsent() || consentObserverBusy) return;
             consentObserverBusy = true;
 
             // Nur ausfuehren, wenn noch ein Slot ohne State existiert
@@ -407,8 +528,8 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
 
             // Fallback ohne MutationObserver: Nach jeder Umschaltung
             // die (ggf. neu eingefuegten) Slots idempotent konvertieren,
-            // solange eine Zustimmung gespeichert ist.
-            if (clickToLoadActive() && hasStoredConsent()) {
+            // solange eine Zustimmung vorliegt.
+            if (slotModeActive() && hasWidgetConsent()) {
                 loadConsentedWidgets();
             }
 
@@ -438,18 +559,52 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
         return text + ' (' + t('newTab', 'öffnet in neuem Tab') + ')';
     }
 
+    function shouldShowResetLink(card) {
+        if (!card.querySelector('.fs-tm-widget-slot, .fussballde_widget')) {
+            return false;
+        }
+        if (settings.clickToLoad) {
+            return true;
+        }
+        if (consentApiActive()) {
+            if (sessionConsentGiven) return true;
+            if (isServiceExplicitlyDenied() || isCategoryExplicitlyDenied()) return false;
+            return hasLocalConsent();
+        }
+        return !!card.querySelector('.fs-tm-widget-slot[data-widget-id]');
+    }
+
+    function appendResetLink(container) {
+        if (container.querySelector('.fs-tm-consent-reset-link')) return;
+        if (container.childNodes.length > 0) {
+            container.appendChild(document.createTextNode(' \u00b7 '));
+        }
+        var resetLink = document.createElement('a');
+        resetLink.href = '#';
+        resetLink.className = 'fs-tm-consent-reset-link';
+        resetLink.textContent = t('consentReset', 'Widget-Einwilligung zurücksetzen');
+        container.appendChild(resetLink);
+    }
+
     function addCardAttribution(card) {
         var showCredit = !!settings.showAttribution;
 
         // Der Widerruf gehört nur unter Karten, die tatsächlich einen externen
         // Inhalt einbetten — sonst stünde er auch unter reinen Add-on-Karten.
-        var showReset = clickToLoadActive()
-            && !!card.querySelector('.fs-tm-widget-slot, .fussballde_widget');
+        var showReset = shouldShowResetLink(card);
 
         if (!showCredit && !showReset) return;
 
         // Guard: Attributions-Element bereits als Kind der Karte vorhanden?
-        if (card.querySelector(':scope > .fs-tm-card-attribution')) return;
+        // Falls nachträglich eine lokale Zwei-Klick-Zustimmung erfolgt ist,
+        // nur noch den fehlenden Widerrufslink ergänzen.
+        var existing = card.querySelector(':scope > .fs-tm-card-attribution');
+        if (existing) {
+            if (showReset) {
+                appendResetLink(existing);
+            }
+            return;
+        }
 
         var el = document.createElement('div');
         el.className = 'fs-tm-card-attribution fs-tm-no-print';
@@ -468,29 +623,21 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
             el.appendChild(document.createTextNode(' ' + t('attributionSuffix', 'Team-Manager')));
         }
 
-        // Bei aktiver Zwei-Klick-Lösung: Link zum Widerruf der Einwilligung
+        // Bei aktiver Zwei-Klick-Lösung (oder lokaler Einwilligung): Link zum Widerruf
         if (showReset) {
-            if (showCredit) {
-                el.appendChild(document.createTextNode(' · '));
-            }
-            var resetLink = document.createElement('a');
-            resetLink.href = '#';
-            resetLink.className = 'fs-tm-consent-reset-link';
-            resetLink.textContent = t('consentReset', 'Widget-Einwilligung zurücksetzen');
-            el.appendChild(resetLink);
+            appendResetLink(el);
         }
 
         card.appendChild(el);
     }
 
-    function revokeConsent() {
-        sessionConsentGiven = false;
-        try {
-            window.localStorage.removeItem(CONSENT_KEY);
-            window.sessionStorage.removeItem(CONSENT_SESSION_KEY);
-        } catch (err) {
-            /* Speicher nicht verfügbar – In-Memory-Flag wurde bereits zurückgesetzt. */
-        }
+    function refreshCardAttributions() {
+        document.querySelectorAll('.fs-tm-table-card, .fs-tm-card').forEach(addCardAttribution);
+    }
+
+    function revokeConsent(markTabRevoked) {
+        clearLocalConsent();
+        localRevokedInTab = !!markTabRevoked;
 
         // Alle bereits geladenen Widget-Slots in den Consent-Zustand zurückversetzen.
         document.querySelectorAll('.fs-tm-widget-slot[data-fstm-state]').forEach(function(slot) {
@@ -505,6 +652,68 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
             }
 
             slot.appendChild(buildConsentOverlay());
+        });
+
+        setTimeout(equalizeHeaderHeights, 50);
+    }
+
+    function syncConsentState() {
+        if (!domReady || !slotModeActive()) return;
+        if (hasWidgetConsent()) {
+            loadConsentedWidgets();
+            setTimeout(equalizeHeaderHeights, 50);
+        }
+    }
+
+    function handleConsentRevocation() {
+        if (!domReady) {
+            clearLocalConsent();
+            return;
+        }
+        revokeConsent(false);
+    }
+
+    // Ereignisse der WP Consent API bereits beim Skriptstart abonnieren, damit
+    // kein Event zwischen Skriptausführung und DOMContentLoaded verloren geht.
+    if (typeof document !== 'undefined') {
+        document.addEventListener('wp_consent_type_defined', function() {
+            if (!consentApiActive()) return;
+            syncConsentState();
+        });
+
+        document.addEventListener('wp_listen_for_consent_change', function(e) {
+            if (!consentApiActive()) return;
+            var detail = e && e.detail;
+            if (!detail || typeof detail !== 'object') return;
+
+            var cat = consentCategory();
+            if (!Object.prototype.hasOwnProperty.call(detail, cat)) return;
+
+            if (detail[cat] === 'allow') {
+                localRevokedInTab = false;
+                if (hasWidgetConsent()) {
+                    syncConsentState();
+                }
+            } else if (detail[cat] === 'deny') {
+                // Nur entladen, wenn der Dienst nicht explizit weiterhin zugelassen ist.
+                if (!hasConsentApiConsent()) {
+                    handleConsentRevocation();
+                }
+            }
+        });
+
+        document.addEventListener('wp_consent_api_status_change_service', function(e) {
+            if (!consentApiActive()) return;
+            var detail = e && e.detail;
+            if (!detail || typeof detail !== 'object') return;
+            if (detail.service !== consentService()) return;
+
+            if (detail.value) {
+                localRevokedInTab = false;
+                syncConsentState();
+            } else {
+                handleConsentRevocation();
+            }
         });
     }
 
@@ -609,6 +818,8 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        domReady = true;
+
         // Im Footer geladen ist der Lauf beim Skriptstart bereits aktuell; der
         // load-Lauf fängt spätere Änderungen ab.
         if (!contrastAppliedEarly) {
@@ -619,26 +830,26 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
 
         // Attributions-Hinweis unterhalb jeder Karte einfügen — auch unter den
         // Karten der Add-ons, wie es die Einstellung ankündigt.
-        document.querySelectorAll('.fs-tm-table-card, .fs-tm-card').forEach(addCardAttribution);
+        refreshCardAttributions();
 
         // Alle Period-Selects der Seite binden (idempotent pro Select).
         document.querySelectorAll('.fs-tm-period-select').forEach(bindPeriodSelect);
 
-        if (clickToLoadActive()) {
-            if (hasStoredConsent()) {
+        if (slotModeActive()) {
+            if (hasWidgetConsent()) {
                 loadConsentedWidgets();
             }
 
             // Sicherung: Slots, die erst spaeter ins DOM kommen
             // (Lazy-Panes, dynamisches Re-Rendering), werden sofort
-            // nachgefuehrt, solange die Zustimmung gespeichert ist.
+            // nachgefuehrt, solange eine Zustimmung vorliegt.
             installConsentObserver();
         } else {
-            // Ohne Zwei-Klick-Lösung erzeugt das serverseitig eingebundene
-            // Script des Anbieters die iframes der bereits sichtbaren
-            // Container. Hier wird deshalb NICHT nachgeladen (das würde die
-            // IIFE ein zweites Mal ausführen und jedes Widget doppelt
-            // darstellen); es wird nur die Ladeanzeige ergänzt.
+            // Ohne Zwei-Klick-Lösung und ohne aktives WP-Consent-API-CMP erzeugt
+            // das serverseitig eingebundene Script des Anbieters die iframes der
+            // bereits sichtbaren Container. Hier wird deshalb NICHT nachgeladen
+            // (das würde die IIFE ein zweites Mal ausführen und jedes Widget
+            // doppelt darstellen); es wird nur die Ladeanzeige ergänzt.
             if (providerScriptAvailable()) {
                 watchExistingContainers();
             }
@@ -649,7 +860,7 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
             var resetLink = e.target.closest('.fs-tm-consent-reset-link');
             if (resetLink) {
                 e.preventDefault();
-                revokeConsent();
+                revokeConsent(true);
                 return;
             }
 
@@ -662,6 +873,7 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
             // Zustimmung wird IMMER protokolliert; die Checkbox wählt nur
             // die Stufe (dauerhaft vs. Sitzung).
             storeConsent(remember ? remember.checked : false);
+            refreshCardAttributions();
 
             markConsentButtonBusy(btn);
             loadConsentedWidgets();
@@ -671,6 +883,9 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
     window.addEventListener('load', function() {
         applyAllContainerContrasts();
         equalizeHeaderHeights();
+        if (consentApiActive()) {
+            syncConsentState();
+        }
         setTimeout(equalizeHeaderHeights, 500);
         setTimeout(equalizeHeaderHeights, 1500);
     });
@@ -690,10 +905,10 @@ import { applyAllContainerContrasts, applyPageContrast, detectBackgroundColor } 
         pane.appendChild(template.content);
         pane.removeAttribute('data-fs-tm-lazy');
 
-        if (clickToLoadActive()) {
-            // Zwei-Klick-Lösung: Die Slots werden erst nach erteilter
-            // Zustimmung in Widget-Container umgewandelt.
-            if (hasStoredConsent()) {
+        if (slotModeActive()) {
+            // Zwei-Klick-Lösung / WP Consent API: Die Slots werden erst nach
+            // erteilter Zustimmung in Widget-Container umgewandelt.
+            if (hasWidgetConsent()) {
                 loadConsentedWidgets();
             }
             return;

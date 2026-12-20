@@ -768,7 +768,27 @@ msgid "Dezent gesetzter Textlink am unteren Kartenrand."
 msgstr ""
 
 #: includes/Admin/HelpSection.php:186
-msgid "Anbindung an ein Consent-Management (z. B. Complianz)"
+msgid "WP Consent API (automatische Anbindung)"
+msgstr ""
+
+#: includes/Admin/HelpSection.php:187
+msgid "Keine Einstellung nötig. Das Plugin meldet sich automatisch bei der offiziellen WP Consent API an."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:188
+msgid "Sobald neben der WP Consent API ein kompatibles Consent-Management-Plugin (z. B. Complianz) einen Einwilligungstyp festlegt, werden externe Widgets automatisch über den cache-sicheren Platzhalter ausgeliefert und im Browser erst bei Einwilligung in die Kategorie „marketing“ (bzw. den Dienst „fussball.de“) geladen."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:189
+msgid "Ohne aktive WP Consent API oder ohne aktives Consent-Management-Plugin ändert sich nichts. Kategorie und Dienstname lassen sich über die Filter „fs_tm_consent_category“ und „fs_tm_consent_service“ anpassen."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:190
+msgid "Zeigt ohne Einwilligung den Platzhalter und lädt bzw. entlädt Widgets live bei Änderung im Cookie-Banner."
+msgstr ""
+
+#: includes/Admin/HelpSection.php:193
+msgid "Anbindung an ein Consent-Management (Filter)"
 msgstr ""
 
 #: includes/Admin/HelpSection.php:187
@@ -1621,6 +1641,44 @@ msgstr ""
 
 #: build/design.js:1
 msgid "Diese Schriftfarbe ist auf dem gewählten Kartenkopf schwer lesbar. Feld leeren, dann wird eine lesbare Farbe berechnet."
+msgstr ""
+
+#. translators: 1: consent category (e.g. marketing), 2: service name (e.g. fussball.de)
+#: includes/Admin/SettingsPage.php:89
+#, php-format
+msgid "WP Consent API erkannt (CMP aktiv): Externe Widgets warten automatisch auf die Einwilligung für Kategorie „%1$s“ bzw. Dienst „%2$s“ – auch hinter einem Seiten-Cache."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:95
+msgid "WP Consent API erkannt: Das Plugin ist registriert. Sobald ein kompatibles Consent-Management-Plugin einen Einwilligungstyp setzt, werden externe Widgets automatisch gesteuert."
+msgstr ""
+
+#: includes/Support/ConsentApi.php:201
+msgid "Dauerhaft (bis zur Löschung im Browser oder Widerruf)"
+msgstr ""
+
+#: includes/Support/ConsentApi.php:202
+msgid "Speichert die ausdrückliche Zustimmung der Zwei-Klick-Lösung für eingebettete fussball.de-Widgets im Browser."
+msgstr ""
+
+#: includes/Support/ConsentApi.php:215
+msgid "Sitzung"
+msgstr ""
+
+#: includes/Support/ConsentApi.php:216
+msgid "Merkt sich die einmalige Zustimmung der Zwei-Klick-Lösung für eingebettete fussball.de-Widgets bis zum Schließen des Browser-Tabs."
+msgstr ""
+
+#: includes/Support/ConsentApi.php:228
+msgid "Vom Anbieter fussball.de festgelegt (siehe dessen Datenschutzerklärung)"
+msgstr ""
+
+#: includes/Support/ConsentApi.php:229
+msgid "Einbindung von Spielplänen und Tabellen über den externen Dienst fussball.de."
+msgstr ""
+
+#: includes/Support/ConsentApi.php:230
+msgid "IP-Adresse und technische Verbindungsdaten (User-Agent) beim Laden externer Widgets"
 msgstr ""
 
 #: build/blocks/fussball-widget/block.json

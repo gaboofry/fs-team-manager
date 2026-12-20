@@ -183,7 +183,14 @@ class HelpSection {
                         'frontend' => __('Dezent gesetzter Textlink am unteren Kartenrand.', 'fabriel-team-manager'),
                     ),
                     array(
-                        'label'    => __('Anbindung an ein Consent-Management (z. B. Complianz)', 'fabriel-team-manager'),
+                        'label'    => __('WP Consent API (automatische Anbindung)', 'fabriel-team-manager'),
+                        'input'    => __('Keine Einstellung nötig. Das Plugin meldet sich automatisch bei der offiziellen WP Consent API an.', 'fabriel-team-manager'),
+                        'effect'   => __('Sobald neben der WP Consent API ein kompatibles Consent-Management-Plugin (z. B. Complianz) einen Einwilligungstyp festlegt, werden externe Widgets automatisch über den cache-sicheren Platzhalter ausgeliefert und im Browser erst bei Einwilligung in die Kategorie „marketing“ (bzw. den Dienst „fussball.de“) geladen.', 'fabriel-team-manager'),
+                        'relation' => __('Ohne aktive WP Consent API oder ohne aktives Consent-Management-Plugin ändert sich nichts. Kategorie und Dienstname lassen sich über die Filter „fs_tm_consent_category“ und „fs_tm_consent_service“ anpassen.', 'fabriel-team-manager'),
+                        'frontend' => __('Zeigt ohne Einwilligung den Platzhalter und lädt bzw. entlädt Widgets live bei Änderung im Cookie-Banner.', 'fabriel-team-manager'),
+                    ),
+                    array(
+                        'label'    => __('Anbindung an ein Consent-Management (Filter)', 'fabriel-team-manager'),
                         'input'    => __('Keine Einstellung, sondern eine Zeile Code in der functions.php des Child-Themes oder in einem kleinen Mu-Plugin.', 'fabriel-team-manager'),
                         'effect'   => __('Der Filter „fs_tm_load_remote_widgets“ wird vor jeder Widget-Ausgabe geprüft. Gibt er false zurück, entsteht weder ein Widget-Container noch die Zwei-Klick-Box, und das Skript des Anbieters wird nicht eingebunden – es geht keine Anfrage an fussball.de.', 'fabriel-team-manager'),
                         'relation' => __('Beispiel für Complianz: add_filter( \'fs_tm_load_remote_widgets\', function ( $enabled ) { return function_exists( \'cmplz_has_consent\' ) ? (bool) cmplz_has_consent( \'marketing\' ) : $enabled; } ); – Der Filter wird beim Seitenaufbau ausgewertet; hinter einem Seiten-Cache ist die Zwei-Klick-Lösung die verlässlichere Wahl. Blockiert ein Consent-Plugin stattdessen das Skript des Anbieters, lädt das Plugin auch beim Umschalten eines Zeitraums nichts nach.', 'fabriel-team-manager'),

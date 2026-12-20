@@ -2,6 +2,7 @@
 namespace FabrielSoftware\TeamManager\Admin;
 
 use FabrielSoftware\TeamManager\Plugin;
+use FabrielSoftware\TeamManager\Support\ConsentApi;
 
 if (!defined('ABSPATH')) exit;
 
@@ -79,6 +80,22 @@ class SettingsPage {
                 <p>
                     <?php esc_html_e('Spielpläne und Tabellen werden vom externen Anbieter fussball.de geladen. Dabei wird die IP-Adresse der Besucher an den Anbieter übertragen.', 'fabriel-team-manager'); ?>
                 </p>
+                <?php if (ConsentApi::isAvailable()): ?>
+                    <p>
+                        <?php if (ConsentApi::isCmpActive()): ?>
+                            <?php
+                            echo esc_html(sprintf(
+                                /* translators: 1: consent category (e.g. marketing), 2: service name (e.g. fussball.de) */
+                                __('WP Consent API erkannt (CMP aktiv): Externe Widgets warten automatisch auf die Einwilligung für Kategorie „%1$s“ bzw. Dienst „%2$s“ – auch hinter einem Seiten-Cache.', 'fabriel-team-manager'),
+                                ConsentApi::category(),
+                                ConsentApi::serviceName()
+                            ));
+                            ?>
+                        <?php else: ?>
+                            <?php esc_html_e('WP Consent API erkannt: Das Plugin ist registriert. Sobald ein kompatibles Consent-Management-Plugin einen Einwilligungstyp setzt, werden externe Widgets automatisch gesteuert.', 'fabriel-team-manager'); ?>
+                        <?php endif; ?>
+                    </p>
+                <?php endif; ?>
             </div>
             <div class="fs-tm-privacy-row fs-tm-privacy-row--actions">
                 <form method="post" action="">

@@ -37,7 +37,7 @@ unbeschnitten verfügbar; es existieren nur neutrale Erweiterungs-Hooks.
 | Kein Bezahlcode im Plugin | Es existieren nur neutrale Hooks; es gibt keine lizenzierten Codeabschnitte. |
 | Kein Nachladen von ausführbarem Code | Das Plugin lädt außer dem dokumentierten fussball.de-Widget-Skript keinen externen Code. |
 | Keine Werbung | Es gibt keine Werbebannner, keine Upsell-Meldungen und keine Modal-Hinweise. |
-| Keine Datenübertragung ohne Zustimmung | Das Plugin sendet keine Telemetrie. Externe Inhalte nur von fussball.de, mit optionaler Zwei-Klick-Lösung. |
+| Keine Datenübertragung ohne Zustimmung | Das Plugin sendet keine Telemetrie. Externe Inhalte nur von fussball.de, mit optionaler Zwei-Klick-Lösung und automatischer Unterstützung der offiziellen WP Consent API. |
 | Deinstallation räumt auf | `uninstall.php` entfernt Post-Type, Meta, Optionen, Transient und Cache. |
 
 ---
@@ -46,10 +46,12 @@ unbeschnitten verfügbar; es existieren nur neutrale Erweiterungs-Hooks.
 
 Das Plugin speichert **keine** personenbezogenen Daten. Übertragen wird
 ausschließlich das fussball.de-Widget; der Rahmen (Zwei-Klick-Lösung,
-Filter `fs_tm_load_remote_widgets`, Verantwortung des Betreibers) ist in der
-`readme.txt` unter „External services" beschrieben. Fertige Beispiele für
-Complianz, Borlabs Cookie und Real Cookie Banner stehen in
-`docs/CONSENT-MANAGEMENT.md`.
+WP Consent API, Filter `fs_tm_load_remote_widgets`, Verantwortung des
+Betreibers) ist in der `readme.txt` unter „External services" beschrieben.
+Die automatische WP-Consent-API-Integration (inkl. Site-Health-Anmeldung,
+`wp_add_cookie_info()` für `localStorage`/Dienst `fussball.de` und
+cache-sicherer Steuerung) sowie Beispiele für Complianz, Borlabs Cookie und
+Real Cookie Banner stehen in `docs/CONSENT-MANAGEMENT.md`.
 
 | Anlass | Ziel | Übertragene Daten | Auslöser |
 | --- | --- | --- | --- |
